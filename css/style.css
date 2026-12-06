@@ -122,3 +122,16 @@ ol.stages p { margin: 0 0 .5rem; }
 details.appendix { margin: 2.5rem 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: .25rem 0; }
 details.appendix summary { cursor: pointer; padding: .75rem 0; font-weight: 600; }
 details.appendix[open] summary { margin-bottom: .25rem; }
+
+/* V3: sticky navigation and separate pages */
+html { scroll-padding-top: 5rem; }
+header.site { position: sticky; top: 0; z-index: 20; background: var(--bg); }
+header.site .wrap { flex-wrap: wrap; row-gap: .25rem; }
+@media (max-width: 440px) {
+  header.site { padding: .75rem 0; }
+  header.site .wrap { column-gap: .75rem; }
+  header.site .name { font-size: .95rem; }
+  header.site nav ul { gap: .85rem; font-size: .95rem; }
+}
+@media print { header.site { position: static; } }
+.page-links { margin-top: 2rem; }

@@ -31,25 +31,28 @@
 <article>
 <p class="eyebrow">Case study · Independent project</p>
 <h1>Year 4 Maths</h1>
-<p class="lede">A practice app for a Year 4 child that tells the parent what is actually working, not just a score.</p>
+<p class="lede">A maths practice app I built for my daughter after a parents' evening, and the feedback loop that shapes it.</p>
 
 <div class="brief-grid">
-  <div><h2>Problem</h2><p>A score tells a parent a child got 7 out of 10, but not which skill is weak, why, or whether it is improving.</p></div>
-  <div><h2>Decision</h2><p>Build around three jobs: find the weak spots, build those skills, show the parent honest progress. Then, after a teacher asked whether it taught anything, put short lessons ahead of more practice.</p></div>
-  <div><h2>What it shows</h2><p>Discovery, prioritisation, acting on user feedback, and responsible design for a child's data.</p></div>
+  <div><h2>Problem</h2><p>A parents' evening showed where my daughter's maths needed work. I wanted more than a score: which skills are weak, and is practice actually helping?</p></div>
+  <div><h2>Decision</h2><p>Build it for her, around three jobs: find the weak spots, build those skills, show me honest progress. Then, when a friend who is a former teacher asked whether it taught anything, put short lessons ahead of more practice.</p></div>
+  <div><h2>What it shows</h2><p>Discovery with a real user, a small and honest feedback loop, prioritisation, and responsible design for a child's data.</p></div>
 </div>
 
 <dl class="facts">
-  <dt>Role</dt><dd>Product owner and QA. Built in about a day by directing an AI coding agent (Claude Code).</dd>
-  <dt>Users</dt><dd>A child practising England Year 4 National Curriculum maths, and a parent following progress.</dd>
+  <dt>Role</dt><dd>Product owner, QA and parent. Built in about a day by directing an AI coding agent (Claude Code).</dd>
+  <dt>Users</dt><dd>My daughter, who practises England Year 4 National Curriculum maths with it, and me, following her progress.</dd>
   <dt>Links</dt><dd><a href="https://year4-maths.vercel.app/" rel="noopener">Live site</a> · <a href="https://github.com/Jameswh91/year4-maths" rel="noopener">Code</a></dd>
 </dl>
+
+<h2>The feedback loop</h2>
+<p>Two people close the loop: my daughter, who uses it, and a friend who is a former teacher, who reviews it. That is a deliberately small loop, one real learner and one expert reviewer. It was enough to change the roadmap, as the story below shows, but not enough to say the product works, which is why validation is marked unproven.</p>
 
 <h2>How the product evolved</h2>
 <ol class="stages">
   <li>
     <h3>Problem discovery</h3>
-    <p>A parent needs to know which skills are weak and whether they are improving, not just a score.</p>
+    <p>A parents' evening gave me the starting point: where she needed help. What I wanted next was which skills were weak and whether practice was working, not just a score.</p>
   </li>
   <li>
     <h3>Hypothesis</h3>
@@ -65,7 +68,7 @@
   </li>
   <li>
     <h3>The turning point</h3>
-    <p>A friend who is a former teacher looked at it and asked one question.</p>
+    <p>A friend who is a former teacher reviewed it and asked one question.</p>
     <blockquote class="turn">"Does it actually include any teaching?"
       <footer>It didn't. Practice only explained things after a wrong answer.</footer>
     </blockquote>
@@ -80,7 +83,7 @@
   </li>
   <li>
     <h3>Validation <span class="status">Not yet shown</span></h3>
-    <p>Whether children retain what they learn is unproven. What exists so far: a "come-back check" three days after a skill is passed, and a parent's view of accuracy on a skill before and since a lesson, labelled as what followed the lesson, not what the lesson caused.</p>
+    <p>She uses it, and it is early: a few sessions so far, which is too few to say whether it helps. Whether she retains what she learns is unproven. What exists so far: a "come-back check" three days after a skill is passed, and a parent's view of accuracy on a skill before and since a lesson, labelled as what followed the lesson, not what the lesson caused.</p>
     <figure class="shot">
       <img src="/images/maths-journey.webp" width="1400" height="996" loading="lazy" decoding="async" alt="The parent's progress journey in Year 4 Maths, using sample data, showing 2 of 50 skills secure now compared with 1 at the start.">
       <figcaption><strong>The parent's view (sample data).</strong> Skills secure now against the start, so a parent sees movement and not just a score.</figcaption>

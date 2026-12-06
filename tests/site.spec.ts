@@ -98,12 +98,13 @@ test("every image has alt text, dimensions and actually loads", async ({ page })
   }
 });
 
-test("case studies open with problem and decision, and keep QA detail in a collapsed appendix", async ({ page }) => {
+test("case studies open with a question or problem and an approach or decision, and keep QA detail in a collapsed appendix", async ({ page }) => {
   for (const p of PAGES.slice(1)) {
     await page.goto(p.path);
     const brief = page.locator(".brief-grid");
-    await expect(brief.getByRole("heading", { name: "Problem" })).toBeVisible();
-    await expect(brief.getByRole("heading", { name: "Decision" })).toBeVisible();
+    await expect(brief.getByRole("heading")).toHaveCount(3);
+    await expect(brief.getByRole("heading", { name: /^(Problem|Question)$/ })).toBeVisible();
+    await expect(brief.getByRole("heading", { name: /^(Decision|Approach)$/ })).toBeVisible();
     const appendix = page.locator("details.appendix");
     await expect(appendix).toHaveCount(1);
     await expect(appendix).not.toHaveAttribute("open", "");
@@ -117,4 +118,16 @@ test("the home page leads with the proposition and the four strengths", async ({
   await page.goto("/");
   await expect(page.getByRole("list", { name: "Strengths" }).getByRole("listitem")).toHaveCount(4);
   await expect(page.getByRole("heading", { name: "Product Lab" })).toBeVisible();
+});
+
+test("Euro 2024 leads with verified findings and the data pipeline", async ({ page }) => {
+  await page.goto("/work/euro-2024-data-stories/");
+  await expect(page.getByRole("heading", { name: "What the data showed" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "From raw data to insight" })).toBeVisible();
+});
+
+test("Year 4 Maths tells the feedback loop honestly", async ({ page }) => {
+  await page.goto("/work/year-4-maths/");
+  await expect(page.getByRole("heading", { name: "The feedback loop" })).toBeVisible();
+  await expect(page.locator(".status", { hasText: "Not yet shown" })).toBeVisible();
 });

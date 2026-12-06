@@ -1,0 +1,86 @@
+:root {
+  --bg: #fbfbf9;
+  --fg: #16181d;
+  --muted: #4d5560;
+  --line: #dcdde0;
+  --accent: #1f4fd8;
+  --card: #ffffff;
+  --measure: 42rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101216;
+    --fg: #eceff3;
+    --muted: #a9b1bd;
+    --line: #2a2f38;
+    --accent: #8fb0ff;
+    --card: #171a20;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.wrap { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--fg); color: var(--bg); padding: .5rem .75rem; z-index: 10; }
+.skip:focus { left: .5rem; top: .5rem; }
+
+header.site { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+header.site .name { font-weight: 650; color: var(--fg); text-decoration: none; }
+header.site nav ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; }
+header.site nav a { color: var(--muted); text-decoration: none; }
+header.site nav a:hover, header.site nav a[aria-current="page"] { color: var(--fg); text-decoration: underline; }
+
+main.wrap { padding-top: 3rem; padding-bottom: 4rem; }
+h1 { font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 1rem; }
+h2 { font-size: 1.35rem; line-height: 1.3; margin: 3rem 0 .75rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+p { margin: 0 0 1rem; }
+.eyebrow { color: var(--muted); font-size: .9rem; margin: 0 0 .75rem; }
+.lede { font-size: 1.2rem; color: var(--muted); max-width: 36rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 0; }
+.btn { display: inline-block; padding: .6rem 1rem; border: 1px solid var(--fg); border-radius: 6px; color: var(--fg); text-decoration: none; font-weight: 550; }
+.btn:hover { background: var(--fg); color: var(--bg); }
+.btn.primary { background: var(--fg); color: var(--bg); }
+.btn.primary:hover { background: transparent; color: var(--fg); }
+
+.pillars { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.pillars li { border-top: 1px solid var(--line); padding-top: .9rem; }
+.pillars strong { display: block; }
+.pillars span { color: var(--muted); }
+
+.cards { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; }
+.card h3 { margin: 0 0 .25rem; }
+.card p { margin: 0 0 .75rem; color: var(--muted); }
+.card .tags { font-size: .875rem; color: var(--muted); margin: 0 0 .75rem; }
+.card a.more { font-weight: 600; }
+
+.facts { display: grid; grid-template-columns: 1fr; gap: .25rem 1.5rem; margin: 1.5rem 0; padding: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+@media (min-width: 560px) { .facts { grid-template-columns: 7rem 1fr; } }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0 0 .5rem; }
+@media (min-width: 560px) { .facts dd { margin: 0; } }
+
+ul.plain { padding-left: 1.2rem; margin: 0 0 1rem; }
+ul.plain li { margin: .25rem 0; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: .98rem; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .75rem .6rem 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; }
+.table-wrap { overflow-x: auto; }
+.table-wrap:focus-visible { outline-offset: 0; }
+.note { color: var(--muted); font-size: .95rem; }
+.back { display: inline-block; margin-bottom: 1.5rem; color: var(--muted); }
+
+footer.site { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
+footer.site p { margin: 0 0 .5rem; }
+
+@media print { header.site nav, .actions, .skip { display: none; } body { background: #fff; color: #000; } }

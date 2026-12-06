@@ -1,0 +1,83 @@
+import { test, expect, Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const PAGES = [
+  { path: "/", h1: /complex data and operational problems/ },
+  { path: "/work/euro-2024-data-stories/", h1: /Euro 2024 Data Stories/ },
+  { path: "/work/year-4-maths/", h1: /Year 4 Maths/ },
+];
+
+function watchErrors(page: Page) {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
+  page.on("console", (m) => m.type() === "error" && errors.push(`console: ${m.text()}`));
+  page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
+  return errors;
+}
+
+for (const p of PAGES) {
+  test(`${p.path} loads cleanly with one h1 and no sideways scroll`, async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto(p.path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.h1);
+    await page.waitForLoadState("networkidle");
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, "page scrolls sideways").toBeLessThanOrEqual(1);
+    expect(errors).toEqual([]);
+  });
+
+  test(`${p.path} has no serious accessibility violations`, async ({ page }) => {
+    await page.goto(p.path);
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    const bad = results.violations
+      .filter((v) => v.impact === "serious" || v.impact === "critical")
+      .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
+    expect(bad).toEqual([]);
+  });
+
+  test(`${p.path} has a title, description and a skip link`, async ({ page }) => {
+    await page.goto(p.path);
+    await expect(page).toHaveTitle(/James Whittle-Hall/);
+    expect(await page.locator('meta[name="description"]').getAttribute("content")).toBeTruthy();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  });
+}
+
+test("every internal link resolves", async ({ page, request }) => {
+  const seen = new Set<string>();
+  for (const p of PAGES) {
+    await page.goto(p.path);
+    const hrefs = await page.$$eval("a[href]", (as) => as.map((a) => (a as HTMLAnchorElement).getAttribute("href")!));
+    for (const h of hrefs) {
+      if (!h.startsWith("/")) continue;
+      const url = h.split("#")[0] || "/";
+      if (seen.has(url)) continue;
+      seen.add(url);
+      const res = await request.get(url);
+      expect(res.status(), `${url} (linked from ${p.path})`).toBe(200);
+    }
+  }
+});
+
+test("in-page anchors point at real ids", async ({ page }) => {
+  await page.goto("/");
+  const targets = await page.$$eval('a[href^="#"], a[href^="/#"]', (as) => as.map((a) => (a as HTMLAnchorElement).getAttribute("href")!.replace(/^\/?#/, "")));
+  for (const id of targets) expect(await page.locator(`[id="${id}"]`).count(), `#${id}`).toBe(1);
+});
+
+test("external links open safely", async ({ page }) => {
+  for (const p of PAGES) {
+    await page.goto(p.path);
+    const bad = await page.$$eval('a[href^="http"]', (as) => as.filter((a) => !/noopener/.test(a.getAttribute("rel") ?? "")).map((a) => a.getAttribute("href")));
+    expect(bad, p.path).toEqual([]);
+  }
+});
+
+test("each case study states how AI was used", async ({ page }) => {
+  for (const p of PAGES.slice(1)) {
+    await page.goto(p.path);
+    await expect(page.getByRole("heading", { name: "How AI was used" })).toBeVisible();
+  }
+});

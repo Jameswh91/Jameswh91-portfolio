@@ -81,3 +81,40 @@ test("each case study states how AI was used", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "How AI was used" })).toBeVisible();
   }
 });
+
+test("every image has alt text, dimensions and actually loads", async ({ page }) => {
+  for (const p of PAGES) {
+    await page.goto(p.path);
+    const imgs = page.locator("img");
+    const n = await imgs.count();
+    for (let i = 0; i < n; i++) {
+      const img = imgs.nth(i);
+      await img.scrollIntoViewIfNeeded();
+      expect((await img.getAttribute("alt"))?.length ?? 0, `${p.path} image ${i} alt`).toBeGreaterThan(20);
+      expect(await img.getAttribute("width"), `${p.path} image ${i} width`).toBeTruthy();
+      expect(await img.getAttribute("height"), `${p.path} image ${i} height`).toBeTruthy();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0), { message: `${p.path} image ${i} loaded` }).toBe(true);
+    }
+  }
+});
+
+test("case studies open with problem and decision, and keep QA detail in a collapsed appendix", async ({ page }) => {
+  for (const p of PAGES.slice(1)) {
+    await page.goto(p.path);
+    const brief = page.locator(".brief-grid");
+    await expect(brief.getByRole("heading", { name: "Problem" })).toBeVisible();
+    await expect(brief.getByRole("heading", { name: "Decision" })).toBeVisible();
+    const appendix = page.locator("details.appendix");
+    await expect(appendix).toHaveCount(1);
+    await expect(appendix).not.toHaveAttribute("open", "");
+    await expect(appendix.getByText("What the tests found")).toBeHidden();
+    await appendix.locator("summary").click();
+    await expect(appendix.getByText("What the tests found")).toBeVisible();
+  }
+});
+
+test("the home page leads with the proposition and the four strengths", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("list", { name: "Strengths" }).getByRole("listitem")).toHaveCount(4);
+  await expect(page.getByRole("heading", { name: "Product Lab" })).toBeVisible();
+});

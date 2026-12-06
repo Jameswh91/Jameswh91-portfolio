@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Euro 2024 Data Stories: case study | James Whittle-Hall</title>
-<meta name="description" content="Case study: an interactive data story on Euro 2024 built from open match data, with documented decisions, honest limits and automated accessibility testing.">
+<meta name="description" content="Case study: an interactive data story on Euro 2024 built from open match data, with the problem, the decisions, honest limits and how success would be measured.">
 <meta property="og:title" content="Euro 2024 Data Stories: case study | James Whittle-Hall">
-<meta property="og:description" content="Case study: an interactive data story on Euro 2024 built from open match data, with documented decisions, honest limits and automated accessibility testing.">
+<meta property="og:description" content="Case study: an interactive data story on Euro 2024 built from open match data, with the problem, the decisions, honest limits and how success would be measured.">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
@@ -18,7 +18,7 @@
     <a class="name" href="/">James Whittle-Hall</a>
     <nav aria-label="Primary">
       <ul>
-        <li><a href="/#work" aria-current="page">Work</a></li>
+        <li><a href="/#work" aria-current="page">Product Lab</a></li>
         <li><a href="/#about">About</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
@@ -27,55 +27,83 @@
 </header>
 <main id="main" class="wrap">
 
-<a class="back" href="/#work">← All work</a>
+<a class="back" href="/#work">← Product Lab</a>
 <article>
 <p class="eyebrow">Case study · Independent project</p>
 <h1>Euro 2024 Data Stories</h1>
 <p class="lede">Can open event data tell a better story about a tournament than the scoreline?</p>
+
+<div class="brief-grid">
+  <div><h2>Problem</h2><p>A scoreline hides how a match was played. Spain won all seven of their games, but the chances they created didn't always match the results.</p></div>
+  <div><h2>Decision</h2><p>Lead with one clear story, then let readers explore matches, teams and players, and state the limits of the data on the page.</p></div>
+  <div><h2>What it shows</h2><p>Analytical judgement, honest communication of uncertainty, and designing for readers who want different depths.</p></div>
+</div>
+
 <dl class="facts">
-  <dt>Role</dt><dd>Product owner, analyst and QA. Built by directing an AI coding agent (Claude Code).</dd>
+  <dt>Role</dt><dd>Product owner and analyst. Built by directing an AI coding agent (Claude Code).</dd>
   <dt>Audience</dt><dd>Football fans and analysts who want to explore, not just read a summary.</dd>
   <dt>Links</dt><dd><a href="https://euro24-data-stories.vercel.app/story" rel="noopener">Live site</a> · <a href="https://github.com/Jameswh91/data_viz" rel="noopener">Code</a></dd>
   <dt>Data</dt><dd>Event data from <a href="https://github.com/statsbomb/open-data" rel="noopener">StatsBomb open data</a>. An independent project, not affiliated with StatsBomb or UEFA.</dd>
 </dl>
 
-<h2>The problem</h2>
-<p>A scoreline hides how a match was played. Spain won every game at the tournament, but wins and chance quality don't always agree. I wanted a piece that starts with one clear question, <em>Spain won everything. Should they have?</em>, and then lets readers dig into any match, team or player.</p>
+<h2>The product, in three views</h2>
+<figure class="shot narrow">
+  <img src="/images/euro-story-spain-xg.webp" width="940" height="1160" loading="lazy" decoding="async" alt="Chart from the Spain data story comparing the quality of chances (expected goals) Spain created with each opponent's across their seven matches, with three matches flagged Lower xG.">
+  <figcaption><strong>The story.</strong> Did Spain's perfect record match the chances they created? Matches Spain won despite creating lower-quality chances are flagged "Lower xG".</figcaption>
+</figure>
+<figure class="shot">
+  <img src="/images/euro-match-xg-race.webp" width="1400" height="902" loading="lazy" decoding="async" alt="Match page for the final, Spain 2-1 England, with a cumulative expected goals chart (Spain 1.79, England 0.73) and a match statistics panel.">
+  <figcaption><strong>A match.</strong> How did a game unfold beyond its score? In the final, Spain's expected goals were 1.79 to England's 0.73, and the chart shows when each chance came.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="/images/euro-player-compare.webp" width="1400" height="902" loading="lazy" decoding="async" alt="Player comparison page for two forwards showing the headline 'They look similar. Where do they differ?' and a summary of which measures each player leads on.">
+  <figcaption><strong>A player comparison.</strong> How do two similar players differ? Each is ranked against others in the same position, and the page names where they are furthest and closest apart.</figcaption>
+</figure>
 
 <h2>Decisions I made</h2>
 <ul class="plain">
-  <li><strong>One story first, exploration second.</strong> A scroll-through story is the entry point. Matches, teams, players and comparisons sit behind it for people who want more.</li>
+  <li><strong>One story first, exploration second.</strong> A scroll-through story is the entry point. Matches, teams, players and comparisons sit behind it for readers who want more.</li>
+  <li><strong>Style and quality are separate questions.</strong> "Players who play like…" compares <em>how</em> a player plays, using passing, carrying, shooting, defending and average position. It deliberately doesn't say who is better, because quality depends on context that event data can't see. Quality comparisons are kept apart and limited to players in the same position group.</li>
   <li><strong>My own definitions, documented.</strong> Progressive passes and carries, and the percentile radars, use definitions I set and wrote down, so a reader can disagree with them.</li>
-  <li><strong>Shoot-outs excluded</strong> from xG and shot statistics, because penalty shoot-out kicks aren't comparable chances.</li>
-  <li><strong>Style, not quality.</strong> The "players who play like…" feature describes how players play, and the site says it doesn't rank them.</li>
+  <li><strong>Shoot-outs excluded</strong> from expected-goals and shot statistics, because shoot-out kicks aren't comparable chances.</li>
   <li><strong>Colour never carries meaning alone.</strong> The palette was checked for colour-vision deficiency, and shot outcomes are also encoded by fill style.</li>
 </ul>
 
 <h2>Honest limits, on the page</h2>
 <p>Most teams played seven matches or fewer, which is a small sample. Expected goals is one model's estimate, and a lot of finishing and goalkeeping "skill" is variance. Event data has no off-ball tracking, so pressing and shape are approximations. These limits are stated on the site's About page, not buried.</p>
 
-<h2>Quality evidence</h2>
+<h2>How I'd measure success</h2>
+<p>These are proposed measures. I haven't instrumented the site, so I'm not claiming any usage results.</p>
 <ul class="plain">
-  <li>40 automated browser tests run on desktop and a phone profile, and CI runs them on every pull request.</li>
-  <li>They check that every page loads, there are no console errors, nothing scrolls sideways, navigation works and the data source is credited.</li>
-  <li>Accessibility checks (axe) cover the main pages.</li>
+  <li><strong>Completion:</strong> do readers reach the last chart of the story?</li>
+  <li><strong>Depth:</strong> do they go on to open a match, team or player page?</li>
+  <li><strong>Understanding:</strong> after reading, can someone say what expected goals is and where it misleads?</li>
 </ul>
-<h3>What the tests found</h3>
-<ul class="plain">
-  <li>Match pages had no top-level heading.</li>
-  <li>The Teams page scrolled sideways on phones, because a two-column list never collapsed to one column.</li>
-  <li>A missing favicon caused an error on every page load.</li>
-</ul>
-<p>All three were fixed. The accessibility checks also found issues that aren't fixed yet, such as chart elements that nest interactive controls, link labels that don't match their visible text, and some colour-contrast failures. They're recorded as a baseline in the test file: new serious issues fail the build, and each fix removes a line.</p>
 
 <h2>How AI was used</h2>
-<p>Claude Code wrote the code and tests. I decided the question, the metric definitions, the structure of the story and what counted as done. I treated it as a fast developer who needs acceptance criteria and a test suite, and not as an oracle.</p>
+<p>Claude Code wrote the code and tests. I decided the question, the metric definitions, the structure of the story and what counted as done, and I treated it as a fast developer who needs acceptance criteria and a test suite.</p>
 
-<h2>What I'd do next</h2>
+<h2>Next</h2>
 <ul class="plain">
-  <li>Fix the accessibility baseline, starting with the chart elements.</li>
   <li>Test the story with readers outside the football-analytics crowd and see where they drop off.</li>
+  <li>Fix the accessibility issues listed in the appendix, starting with the chart elements.</li>
 </ul>
+
+<details class="appendix">
+  <summary>Technical appendix: quality evidence</summary>
+  <ul class="plain">
+    <li>40 automated browser tests run on desktop and a phone profile, and CI runs them on every pull request.</li>
+    <li>They check that every page loads, there are no console errors, nothing scrolls sideways, navigation works and the data source is credited.</li>
+    <li>Accessibility checks (axe) cover the main pages.</li>
+  </ul>
+  <h3>What the tests found</h3>
+  <ul class="plain">
+    <li>Match pages had no top-level heading.</li>
+    <li>The Teams page scrolled sideways on phones, because a two-column list never collapsed to one column.</li>
+    <li>A missing favicon caused an error on every page load.</li>
+  </ul>
+  <p>All three were fixed. The accessibility checks also found issues that aren't fixed yet: chart elements that nest interactive controls, link labels that don't match their visible text, and some colour-contrast failures. They're recorded as a baseline in the test file, so new serious issues fail the build and each fix removes a line.</p>
+</details>
 </article>
 </main>
 <footer class="site">

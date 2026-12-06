@@ -5,6 +5,7 @@ Plain static HTML and CSS. No build step, no framework, no tracking.
 - `index.html`: home (proposition, how I work, selected work, about, contact)
 - `work/<project>/index.html`: one case study per project
 - `css/style.css`: the only stylesheet (light and dark, system fonts)
+- `images/`: real screenshots of the two projects (WebP). The Year 4 Maths progress screen uses sample data, and no screenshot shows a child's real name or progress.
 
 ## Run it
 ```bash

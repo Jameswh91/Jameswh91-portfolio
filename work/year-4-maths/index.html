@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Year 4 Maths: case study | James Whittle-Hall</title>
-<meta name="description" content="Case study: a maths practice app that finds weak spots, builds skills and shows parents honest progress, with documented decisions, user feedback and quality evidence.">
+<meta name="description" content="Case study: a maths practice app that finds weak spots, builds skills and shows parents honest progress, and how a teacher's question changed the roadmap.">
 <meta property="og:title" content="Year 4 Maths: case study | James Whittle-Hall">
-<meta property="og:description" content="Case study: a maths practice app that finds weak spots, builds skills and shows parents honest progress, with documented decisions, user feedback and quality evidence.">
+<meta property="og:description" content="Case study: a maths practice app that finds weak spots, builds skills and shows parents honest progress, and how a teacher's question changed the roadmap.">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
@@ -18,7 +18,7 @@
     <a class="name" href="/">James Whittle-Hall</a>
     <nav aria-label="Primary">
       <ul>
-        <li><a href="/#work" aria-current="page">Work</a></li>
+        <li><a href="/#work" aria-current="page">Product Lab</a></li>
         <li><a href="/#about">About</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
@@ -27,69 +27,112 @@
 </header>
 <main id="main" class="wrap">
 
-<a class="back" href="/#work">← All work</a>
+<a class="back" href="/#work">← Product Lab</a>
 <article>
 <p class="eyebrow">Case study · Independent project</p>
 <h1>Year 4 Maths</h1>
 <p class="lede">A practice app for a Year 4 child that tells the parent what is actually working, not just a score.</p>
+
+<div class="brief-grid">
+  <div><h2>Problem</h2><p>A score tells a parent a child got 7 out of 10, but not which skill is weak, why, or whether it is improving.</p></div>
+  <div><h2>Decision</h2><p>Build around three jobs: find the weak spots, build those skills, show the parent honest progress. Then, after a teacher asked whether it taught anything, put short lessons ahead of more practice.</p></div>
+  <div><h2>What it shows</h2><p>Discovery, prioritisation, acting on user feedback, and responsible design for a child's data.</p></div>
+</div>
+
 <dl class="facts">
-  <dt>Role</dt><dd>Product owner, QA and delivery lead. Built in about a day by directing an AI coding agent (Claude Code).</dd>
+  <dt>Role</dt><dd>Product owner and QA. Built in about a day by directing an AI coding agent (Claude Code).</dd>
   <dt>Users</dt><dd>A child practising England Year 4 National Curriculum maths, and a parent following progress.</dd>
   <dt>Links</dt><dd><a href="https://year4-maths.vercel.app/" rel="noopener">Live site</a> · <a href="https://github.com/Jameswh91/year4-maths" rel="noopener">Code</a></dd>
 </dl>
 
-<h2>The problem</h2>
-<p>A score tells a parent a child got 7 out of 10, but not which skill is weak, why, or whether it is improving. I framed the product as three jobs, in this order, and every feature had to serve one of them:</p>
-<ol class="plain">
-  <li><strong>Find the child's weak spots.</strong> Adaptive check-ups and a weak-spots list.</li>
-  <li><strong>Build those skills.</strong> Adaptive levels, worked steps, spaced review and short lessons.</li>
-  <li><strong>Show the parent honest progress.</strong> A journey from where she started to where she is now, with what is stuck and what to do next.</li>
+<h2>How the product evolved</h2>
+<ol class="stages">
+  <li>
+    <h3>Problem discovery</h3>
+    <p>A parent needs to know which skills are weak and whether they are improving, not just a score.</p>
+  </li>
+  <li>
+    <h3>Hypothesis</h3>
+    <p>Adaptive practice plus honest progress reporting would help. I set three jobs, in order, and every feature had to serve one of them: <strong>find the weak spots</strong>, <strong>build those skills</strong>, <strong>show the parent honest progress</strong>.</p>
+  </li>
+  <li>
+    <h3>First version</h3>
+    <p>Check-ups to find gaps, adaptive levels, worked steps after a mistake, spaced review, and a parent's progress journey.</p>
+    <figure class="shot">
+      <img src="/images/maths-home.webp" width="1400" height="996" loading="lazy" decoding="async" alt="Home screen of Year 4 Maths with a prominent 'Find my gaps' button, a 'My path' progress card and a friendly tiger mascot.">
+      <figcaption><strong>Where a child starts.</strong> The first action is "Find my gaps", because the product's first job is to find the weak spots.</figcaption>
+    </figure>
+  </li>
+  <li>
+    <h3>The turning point</h3>
+    <p>A friend who is a former teacher looked at it and asked one question.</p>
+    <blockquote class="turn">"Does it actually include any teaching?"
+      <footer>It didn't. Practice only explained things after a wrong answer.</footer>
+    </blockquote>
+  </li>
+  <li>
+    <h3>Pivot: teach before practising more</h3>
+    <p>Mini-lessons became the next build, designed around her suggestion of a short lesson with examples before the exercises. I started with a pilot of 8 skills, offered after a check-up and always skippable, so the format could be right before I wrote 50. A lesson never counts as practice, so watching one can't change a level, streak or star.</p>
+    <figure class="shot">
+      <img src="/images/maths-lesson.webp" width="1400" height="996" loading="lazy" decoding="async" alt="A mini-lesson in Year 4 Maths showing a worked column subtraction example revealed one step at a time, with Next step and Skip buttons.">
+      <figcaption><strong>A lesson.</strong> A worked example revealed one step at a time. Skipping straight to practice is always one click away.</figcaption>
+    </figure>
+  </li>
+  <li>
+    <h3>Validation <span class="status">Not yet shown</span></h3>
+    <p>Whether children retain what they learn is unproven. What exists so far: a "come-back check" three days after a skill is passed, and a parent's view of accuracy on a skill before and since a lesson, labelled as what followed the lesson, not what the lesson caused.</p>
+    <figure class="shot">
+      <img src="/images/maths-journey.webp" width="1400" height="996" loading="lazy" decoding="async" alt="The parent's progress journey in Year 4 Maths, using sample data, showing 2 of 50 skills secure now compared with 1 at the start.">
+      <figcaption><strong>The parent's view (sample data).</strong> Skills secure now against the start, so a parent sees movement and not just a score.</figcaption>
+    </figure>
+  </li>
 </ol>
-
-<h2>How feedback changed the plan</h2>
-<p>Input from a child, a parent and a former teacher shaped the roadmap. The teacher asked a simple question: <em>"does it actually include any teaching?"</em> It didn't. Practice only explained things after a wrong answer. Mini-lessons became the next thing I built, designed around her suggestion of a short lesson with examples before the exercises.</p>
 
 <h2>Trade-offs I chose</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Decisions and reasons">
 <table>
   <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
   <tbody>
+    <tr><td>No accounts, no tracking, progress stays on the device</td><td>It's a child's data. It also kept the first version small. The cost is no automatic sync, so I added backup and restore, and accounts wait until losing data on one device really hurts.</td></tr>
     <tr><td>First-try answers kept apart from answers after help</td><td>Help can't inflate a level, a streak or a "mastered" label.</td></tr>
     <tr><td>Small samples tagged "early indication"</td><td>A parent shouldn't read a trend into five questions.</td></tr>
     <tr><td>Word problems in two steps: choose the operation, then calculate</td><td>The cheapest way to tell "wrong operation" from "wrong sum".</td></tr>
-    <tr><td>No accounts, no tracking, progress stays on the device</td><td>It's a child's data. Accounts and sync wait until losing data on one device really hurts.</td></tr>
     <tr><td>Lessons start as a pilot of 8 skills</td><td>Teaching content needs a teacher's eye, so I get the format right on a few before writing 50.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Quality evidence</h2>
-<ul class="plain">
-  <li>Every question generator is tested at every level, and for core arithmetic the stored answer is checked against an independent calculation from the question text.</li>
-  <li>160 browser tests run in Chromium and WebKit (Safari's engine), and CI runs them on every pull request.</li>
-  <li>I deliberately broke the app to check the tests noticed. That exposed one of my own tests that was silently testing nothing.</li>
-</ul>
-<h3>What the tests found</h3>
-<ul class="plain">
-  <li>The parent view scrolled sideways on phones.</li>
-  <li>The progress chart scrolled sideways on a 320px screen.</li>
-  <li>The progress bar never told screen readers how far through a round the child was.</li>
-  <li>Some addition and subtraction word problems could have an answer of 0.</li>
-</ul>
+<h2>How I'd assess retention</h2>
+<p>The come-back check, three days after a skill is passed, asks whether it is still there. Over time, the share of skills that still pass it is the number to watch. So far there have only been a few sessions, which is too few to say anything.</p>
 
 <h2>What is still unproven</h2>
 <ul class="plain">
-  <li>Real devices: testing so far is on Chrome and emulated phone sizes.</li>
-  <li>Sustained real use: only a few sessions so far.</li>
+  <li>Sustained real use, and real devices (testing so far is on Chrome and emulated phone sizes).</li>
   <li>Content review: a teacher hasn't reviewed the questions or the 8 pilot lessons, and whether the lessons help is not yet shown.</li>
   <li>A screen-reader pass and a colour contrast audit.</li>
 </ul>
 
 <h2>How AI was used</h2>
-<p>Claude Code wrote the code, tests and documentation. I decided what to build, in what order, what "done" meant and what was safe to ship. It made mistakes I had to catch, such as scripts that silently did nothing, so I treated it like a fast developer who needs clear acceptance criteria and a test suite.</p>
+<p>Claude Code wrote the code, tests and documentation. I decided what to build, in what order, what "done" meant and what was safe to ship. It made mistakes I had to catch, so I treated it like a fast developer who needs clear acceptance criteria and a test suite.</p>
 
 <h2>Next</h2>
 <p>A printable one-page report for parents' evening, teacher review of the lessons, and a "why" for more skills. The full roadmap is in the <a href="https://github.com/Jameswh91/year4-maths/blob/main/ROADMAP.md" rel="noopener">repository</a>.</p>
+
+<details class="appendix">
+  <summary>Technical appendix: quality evidence</summary>
+  <ul class="plain">
+    <li>Every question generator is tested at every level, and for core arithmetic the stored answer is checked against an independent calculation from the question text.</li>
+    <li>160 browser tests run in Chromium and WebKit (Safari's engine), and CI runs them on every pull request.</li>
+    <li>I deliberately broke the app to check the tests noticed. That exposed one of my own tests that was silently testing nothing.</li>
+  </ul>
+  <h3>What the tests found</h3>
+  <ul class="plain">
+    <li>The parent view scrolled sideways on phones.</li>
+    <li>The progress chart scrolled sideways on a 320px screen.</li>
+    <li>The progress bar never told screen readers how far through a round the child was.</li>
+    <li>Some addition and subtraction word problems could have an answer of 0.</li>
+  </ul>
+</details>
 </article>
 </main>
 <footer class="site">

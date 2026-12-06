@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Euro 2024 Data Stories: case study | James Whittle-Hall</title>
-<meta name="description" content="Case study: an interactive data story on Euro 2024 built from open match data, with the problem, the decisions, honest limits and how success would be measured.">
+<meta name="description" content="Case study: turning about 150 MB of match event data into a data story and explorer, with verified findings, a data pipeline, visualisation choices and honest limits.">
 <meta property="og:title" content="Euro 2024 Data Stories: case study | James Whittle-Hall">
-<meta property="og:description" content="Case study: an interactive data story on Euro 2024 built from open match data, with the problem, the decisions, honest limits and how success would be measured.">
+<meta property="og:description" content="Case study: turning about 150 MB of match event data into a data story and explorer, with verified findings, a data pipeline, visualisation choices and honest limits.">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
@@ -18,25 +18,25 @@
     <a class="name" href="/">James Whittle-Hall</a>
     <nav aria-label="Primary">
       <ul>
-        <li><a href="/#work" aria-current="page">Product Lab</a></li>
-        <li><a href="/#about">About</a></li>
-        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/work/" aria-current="page">Product Lab</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
       </ul>
     </nav>
   </div>
 </header>
 <main id="main" class="wrap">
 
-<a class="back" href="/#work">← Product Lab</a>
+<a class="back" href="/work/">← Product Lab</a>
 <article>
-<p class="eyebrow">Case study · Independent project</p>
+<p class="eyebrow">Case study · Independent project · Data analysis and visualisation</p>
 <h1>Euro 2024 Data Stories</h1>
-<p class="lede">Can open event data tell a better story about a tournament than the scoreline?</p>
+<p class="lede">What does a tournament's worth of match event data say that the scoreline doesn't?</p>
 
 <div class="brief-grid">
-  <div><h2>Problem</h2><p>A scoreline hides how a match was played. Spain won all seven of their games, but the chances they created didn't always match the results.</p></div>
-  <div><h2>Decision</h2><p>Lead with one clear story, then let readers explore matches, teams and players, and state the limits of the data on the page.</p></div>
-  <div><h2>What it shows</h2><p>Analytical judgement, honest communication of uncertainty, and designing for readers who want different depths.</p></div>
+  <div><h2>Question</h2><p>Spain won all seven of their games. Did the chances they created match the results?</p></div>
+  <div><h2>Approach</h2><p>Turn about 150 MB of raw match event data into one clear data story and a self-serve explorer: a Python pipeline to clean, aggregate and model the data, then hand-built interactive charts.</p></div>
+  <div><h2>What it shows</h2><p>Analytical rigour, turning large raw data into insight a reader can follow, data visualisation, and honesty about uncertainty.</p></div>
 </div>
 
 <dl class="facts">
@@ -46,11 +46,29 @@
   <dt>Data</dt><dd>Event data from <a href="https://github.com/statsbomb/open-data" rel="noopener">StatsBomb open data</a>. An independent project, not affiliated with StatsBomb or UEFA.</dd>
 </dl>
 
-<h2>The product, in three views</h2>
+<h2>What the data showed</h2>
+<ul class="plain">
+  <li><strong>A perfect record, but not a dominant one.</strong> Spain won 7 of 7, yet their chances were rated lower than their opponent's in three of those games: Croatia, Germany and France.</li>
+  <li><strong>Chance quality alone ranks them fourth.</strong> Their average expected-goal difference was +0.59 per game, behind Portugal (+1.00), Germany (+0.91) and Croatia (+0.65).</li>
+  <li><strong>What closed the gap was finishing.</strong> Spain scored 14 goals from shots worth 10.6 expected goals: a surplus of +3.4, the largest of any team (next was Switzerland at +2.7).</li>
+  <li><strong>And their defence outperformed the model.</strong> They conceded 3 goals from shots worth 6.5 expected, about 3.5 fewer than expected, joint-largest with Slovenia.</li>
+</ul>
+<p>Seven games is a small sample, so a finishing surplus could be skill, variance or both. The site says so, and doesn't claim to know which.</p>
+
 <figure class="shot narrow">
   <img src="/images/euro-story-spain-xg.webp" width="940" height="1160" loading="lazy" decoding="async" alt="Chart from the Spain data story comparing the quality of chances (expected goals) Spain created with each opponent's across their seven matches, with three matches flagged Lower xG.">
   <figcaption><strong>The story.</strong> Did Spain's perfect record match the chances they created? Matches Spain won despite creating lower-quality chances are flagged "Lower xG".</figcaption>
 </figure>
+
+<h2>From raw data to insight</h2>
+<ol class="plain">
+  <li><strong>Collect.</strong> Open event data for all 51 matches: every pass, shot, carry and defensive action, with an expected-goals value and the positions of nearby players for each shot.</li>
+  <li><strong>Process.</strong> Python reduces about 150 MB of raw JSON to compact files of a few MB that ship with the site, so it builds without the raw download.</li>
+  <li><strong>Model.</strong> My own definitions for progressive passes and carries and for position-specific percentile scores, plus a player-similarity model on 28 per-90 features across 579 outfield players from six tournaments.</li>
+  <li><strong>Visualise.</strong> Hand-built charts on D3 scales, chosen to fit the question: shot maps with defenders' positions, an expected-goals race, pass networks, territory and pressing views, percentile dot plots and radars, and a map of playing styles.</li>
+  <li><strong>Explain.</strong> One guided story first, then exploration, with the limits stated on the page.</li>
+</ol>
+
 <figure class="shot">
   <img src="/images/euro-match-xg-race.webp" width="1400" height="902" loading="lazy" decoding="async" alt="Match page for the final, Spain 2-1 England, with a cumulative expected goals chart (Spain 1.79, England 0.73) and a match statistics panel.">
   <figcaption><strong>A match.</strong> How did a game unfold beyond its score? In the final, Spain's expected goals were 1.79 to England's 0.73, and the chart shows when each chance came.</figcaption>
@@ -60,17 +78,16 @@
   <figcaption><strong>A player comparison.</strong> How do two similar players differ? Each is ranked against others in the same position, and the page names where they are furthest and closest apart.</figcaption>
 </figure>
 
-<h2>Decisions I made</h2>
+<h2>Analytical and design decisions</h2>
 <ul class="plain">
-  <li><strong>One story first, exploration second.</strong> A scroll-through story is the entry point. Matches, teams, players and comparisons sit behind it for readers who want more.</li>
-  <li><strong>Style and quality are separate questions.</strong> "Players who play like…" compares <em>how</em> a player plays, using passing, carrying, shooting, defending and average position. It deliberately doesn't say who is better, because quality depends on context that event data can't see. Quality comparisons are kept apart and limited to players in the same position group.</li>
-  <li><strong>My own definitions, documented.</strong> Progressive passes and carries, and the percentile radars, use definitions I set and wrote down, so a reader can disagree with them.</li>
+  <li><strong>Style and quality are separate questions.</strong> "Players who play like…" compares <em>how</em> a player plays. It deliberately doesn't say who is better, because quality depends on context that event data can't see. Quality comparisons are kept apart and limited to players in the same position group.</li>
+  <li><strong>Definitions are written down.</strong> The progressive-action and percentile definitions are mine and documented, so a reader can disagree with them.</li>
   <li><strong>Shoot-outs excluded</strong> from expected-goals and shot statistics, because shoot-out kicks aren't comparable chances.</li>
   <li><strong>Colour never carries meaning alone.</strong> The palette was checked for colour-vision deficiency, and shot outcomes are also encoded by fill style.</li>
 </ul>
 
 <h2>Honest limits, on the page</h2>
-<p>Most teams played seven matches or fewer, which is a small sample. Expected goals is one model's estimate, and a lot of finishing and goalkeeping "skill" is variance. Event data has no off-ball tracking, so pressing and shape are approximations. These limits are stated on the site's About page, not buried.</p>
+<p>Most teams played seven matches or fewer. Expected goals is one model's estimate, and a lot of finishing and goalkeeping "skill" is variance. Event data has no off-ball tracking, so pressing and shape are approximations. These limits are stated on the site's About page, not buried.</p>
 
 <h2>How I'd measure success</h2>
 <p>These are proposed measures. I haven't instrumented the site, so I'm not claiming any usage results.</p>

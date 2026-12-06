@@ -1,10 +1,16 @@
 import { test, expect, Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+const CASE_STUDIES = [
+  { path: "/work/euro-2024-data-stories/", h1: /Euro 2024 Data Stories/, section: "Product Lab" },
+  { path: "/work/year-4-maths/", h1: /Year 4 Maths/, section: "Product Lab" },
+];
 const PAGES = [
-  { path: "/", h1: /complex data and operational problems/ },
-  { path: "/work/euro-2024-data-stories/", h1: /Euro 2024 Data Stories/ },
-  { path: "/work/year-4-maths/", h1: /Year 4 Maths/ },
+  { path: "/", h1: /complex data and operational problems/, section: null },
+  { path: "/work/", h1: /^Product Lab$/, section: "Product Lab" },
+  { path: "/about/", h1: /Complex data, busy users/, section: "About" },
+  { path: "/contact/", h1: /Let's talk/, section: "Contact" },
+  ...CASE_STUDIES,
 ];
 
 function watchErrors(page: Page) {
@@ -76,7 +82,7 @@ test("external links open safely", async ({ page }) => {
 });
 
 test("each case study states how AI was used", async ({ page }) => {
-  for (const p of PAGES.slice(1)) {
+  for (const p of CASE_STUDIES) {
     await page.goto(p.path);
     await expect(page.getByRole("heading", { name: "How AI was used" })).toBeVisible();
   }
@@ -98,12 +104,13 @@ test("every image has alt text, dimensions and actually loads", async ({ page })
   }
 });
 
-test("case studies open with problem and decision, and keep QA detail in a collapsed appendix", async ({ page }) => {
-  for (const p of PAGES.slice(1)) {
+test("case studies open with a question or problem and an approach or decision, and keep QA detail in a collapsed appendix", async ({ page }) => {
+  for (const p of CASE_STUDIES) {
     await page.goto(p.path);
     const brief = page.locator(".brief-grid");
-    await expect(brief.getByRole("heading", { name: "Problem" })).toBeVisible();
-    await expect(brief.getByRole("heading", { name: "Decision" })).toBeVisible();
+    await expect(brief.getByRole("heading")).toHaveCount(3);
+    await expect(brief.getByRole("heading", { name: /^(Problem|Question)$/ })).toBeVisible();
+    await expect(brief.getByRole("heading", { name: /^(Decision|Approach)$/ })).toBeVisible();
     const appendix = page.locator("details.appendix");
     await expect(appendix).toHaveCount(1);
     await expect(appendix).not.toHaveAttribute("open", "");
@@ -116,5 +123,50 @@ test("case studies open with problem and decision, and keep QA detail in a colla
 test("the home page leads with the proposition and the four strengths", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("list", { name: "Strengths" }).getByRole("listitem")).toHaveCount(4);
-  await expect(page.getByRole("heading", { name: "Product Lab" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Featured work" })).toBeVisible();
+});
+
+test("Euro 2024 leads with verified findings and the data pipeline", async ({ page }) => {
+  await page.goto("/work/euro-2024-data-stories/");
+  await expect(page.getByRole("heading", { name: "What the data showed" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "From raw data to insight" })).toBeVisible();
+});
+
+test("Year 4 Maths tells the feedback loop honestly", async ({ page }) => {
+  await page.goto("/work/year-4-maths/");
+  await expect(page.getByRole("heading", { name: "The feedback loop" })).toBeVisible();
+  await expect(page.locator(".status", { hasText: "Not yet shown" })).toBeVisible();
+});
+
+test("the same sticky navigation is on every page and marks where you are", async ({ page }) => {
+  for (const p of PAGES) {
+    await page.goto(p.path);
+    const nav = page.getByRole("navigation", { name: "Primary" });
+    await expect(nav.getByRole("link")).toHaveText(["Product Lab", "About", "Contact"]);
+    const current = nav.locator('[aria-current="page"]');
+    if (p.section) await expect(current).toHaveText(p.section);
+    else await expect(current).toHaveCount(0);
+  }
+});
+
+test("the header stays in view while scrolling and never covers the page content", async ({ page }) => {
+  await page.goto("/work/year-4-maths/");
+  const header = page.locator("header.site");
+  await expect(header).toHaveCSS("position", "sticky");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
+  const box = await header.boundingBox();
+  expect(box!.y).toBeLessThanOrEqual(1);
+  // tabbing to a link well down the page must not leave it hidden behind the header
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const link = page.getByRole("link", { name: "Code" }).first();
+  await link.focus();
+  const [lb, hb] = [await link.boundingBox(), await header.boundingBox()];
+  expect(lb!.y).toBeGreaterThanOrEqual(hb!.y + hb!.height - 1);
+});
+
+test("Product Lab, About and Contact are their own pages, not sections of the home page", async ({ page }) => {
+  await page.goto("/");
+  for (const id of ["about", "contact", "work"]) expect(await page.locator(`[id="${id}"]`).count()).toBe(0);
+  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "About" }).click();
+  await expect(page).toHaveURL(/\/about\/$/);
 });

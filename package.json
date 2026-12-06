@@ -1,0 +1,15 @@
+{
+  "name": "jameswh91-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio: plain static HTML and CSS.",
+  "scripts": {
+    "start": "python3 -m http.server 3200",
+    "test": "playwright test",
+    "test:launch": "LAUNCH_CHECK=1 playwright test launch"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0"
+  }
+}

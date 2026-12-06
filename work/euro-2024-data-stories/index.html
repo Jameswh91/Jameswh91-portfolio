@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Euro 2024 Data Stories: case study | James Whittle-Hall</title>
+<meta name="description" content="Case study: an interactive data story on Euro 2024 built from open match data, with documented decisions, honest limits and automated accessibility testing.">
+<meta property="og:title" content="Euro 2024 Data Stories: case study | James Whittle-Hall">
+<meta property="og:description" content="Case study: an interactive data story on Euro 2024 built from open match data, with documented decisions, honest limits and automated accessibility testing.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="/">James Whittle-Hall</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/#work" aria-current="page">Work</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<a class="back" href="/#work">← All work</a>
+<article>
+<p class="eyebrow">Case study · Independent project</p>
+<h1>Euro 2024 Data Stories</h1>
+<p class="lede">Can open event data tell a better story about a tournament than the scoreline?</p>
+<dl class="facts">
+  <dt>Role</dt><dd>Product owner, analyst and QA. Built by directing an AI coding agent (Claude Code).</dd>
+  <dt>Audience</dt><dd>Football fans and analysts who want to explore, not just read a summary.</dd>
+  <dt>Links</dt><dd><a href="https://euro24-data-stories.vercel.app/story" rel="noopener">Live site</a> · <a href="https://github.com/Jameswh91/data_viz" rel="noopener">Code</a></dd>
+  <dt>Data</dt><dd>Event data from <a href="https://github.com/statsbomb/open-data" rel="noopener">StatsBomb open data</a>. An independent project, not affiliated with StatsBomb or UEFA.</dd>
+</dl>
+
+<h2>The problem</h2>
+<p>A scoreline hides how a match was played. Spain won every game at the tournament, but wins and chance quality don't always agree. I wanted a piece that starts with one clear question, <em>Spain won everything. Should they have?</em>, and then lets readers dig into any match, team or player.</p>
+
+<h2>Decisions I made</h2>
+<ul class="plain">
+  <li><strong>One story first, exploration second.</strong> A scroll-through story is the entry point. Matches, teams, players and comparisons sit behind it for people who want more.</li>
+  <li><strong>My own definitions, documented.</strong> Progressive passes and carries, and the percentile radars, use definitions I set and wrote down, so a reader can disagree with them.</li>
+  <li><strong>Shoot-outs excluded</strong> from xG and shot statistics, because penalty shoot-out kicks aren't comparable chances.</li>
+  <li><strong>Style, not quality.</strong> The "players who play like…" feature describes how players play, and the site says it doesn't rank them.</li>
+  <li><strong>Colour never carries meaning alone.</strong> The palette was checked for colour-vision deficiency, and shot outcomes are also encoded by fill style.</li>
+</ul>
+
+<h2>Honest limits, on the page</h2>
+<p>Most teams played seven matches or fewer, which is a small sample. Expected goals is one model's estimate, and a lot of finishing and goalkeeping "skill" is variance. Event data has no off-ball tracking, so pressing and shape are approximations. These limits are stated on the site's About page, not buried.</p>
+
+<h2>Quality evidence</h2>
+<ul class="plain">
+  <li>40 automated browser tests run on desktop and a phone profile, and CI runs them on every pull request.</li>
+  <li>They check that every page loads, there are no console errors, nothing scrolls sideways, navigation works and the data source is credited.</li>
+  <li>Accessibility checks (axe) cover the main pages.</li>
+</ul>
+<h3>What the tests found</h3>
+<ul class="plain">
+  <li>Match pages had no top-level heading.</li>
+  <li>The Teams page scrolled sideways on phones, because a two-column list never collapsed to one column.</li>
+  <li>A missing favicon caused an error on every page load.</li>
+</ul>
+<p>All three were fixed. The accessibility checks also found issues that aren't fixed yet, such as chart elements that nest interactive controls, link labels that don't match their visible text, and some colour-contrast failures. They're recorded as a baseline in the test file: new serious issues fail the build, and each fix removes a line.</p>
+
+<h2>How AI was used</h2>
+<p>Claude Code wrote the code and tests. I decided the question, the metric definitions, the structure of the story and what counted as done. I treated it as a fast developer who needs acceptance criteria and a test suite, and not as an oracle.</p>
+
+<h2>What I'd do next</h2>
+<ul class="plain">
+  <li>Fix the accessibility baseline, starting with the chart elements.</li>
+  <li>Test the story with readers outside the football-analytics crowd and see where they drop off.</li>
+</ul>
+</article>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 James Whittle-Hall. Independent projects, built in my own time.</p>
+    <p>AI-assisted development is stated on every project page.</p>
+  </div>
+</footer>
+</body>
+</html>

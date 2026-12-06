@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year 4 Maths: case study | James Whittle-Hall</title>
+<meta name="description" content="Case study: a maths practice app that finds weak spots, builds skills and shows parents honest progress, with documented decisions, user feedback and quality evidence.">
+<meta property="og:title" content="Year 4 Maths: case study | James Whittle-Hall">
+<meta property="og:description" content="Case study: a maths practice app that finds weak spots, builds skills and shows parents honest progress, with documented decisions, user feedback and quality evidence.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="/">James Whittle-Hall</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/#work" aria-current="page">Work</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<a class="back" href="/#work">← All work</a>
+<article>
+<p class="eyebrow">Case study · Independent project</p>
+<h1>Year 4 Maths</h1>
+<p class="lede">A practice app for a Year 4 child that tells the parent what is actually working, not just a score.</p>
+<dl class="facts">
+  <dt>Role</dt><dd>Product owner, QA and delivery lead. Built in about a day by directing an AI coding agent (Claude Code).</dd>
+  <dt>Users</dt><dd>A child practising England Year 4 National Curriculum maths, and a parent following progress.</dd>
+  <dt>Links</dt><dd><a href="https://year4-maths.vercel.app/" rel="noopener">Live site</a> · <a href="https://github.com/Jameswh91/year4-maths" rel="noopener">Code</a></dd>
+</dl>
+
+<h2>The problem</h2>
+<p>A score tells a parent a child got 7 out of 10, but not which skill is weak, why, or whether it is improving. I framed the product as three jobs, in this order, and every feature had to serve one of them:</p>
+<ol class="plain">
+  <li><strong>Find the child's weak spots.</strong> Adaptive check-ups and a weak-spots list.</li>
+  <li><strong>Build those skills.</strong> Adaptive levels, worked steps, spaced review and short lessons.</li>
+  <li><strong>Show the parent honest progress.</strong> A journey from where she started to where she is now, with what is stuck and what to do next.</li>
+</ol>
+
+<h2>How feedback changed the plan</h2>
+<p>Input from a child, a parent and a former teacher shaped the roadmap. The teacher asked a simple question: <em>"does it actually include any teaching?"</em> It didn't. Practice only explained things after a wrong answer. Mini-lessons became the next thing I built, designed around her suggestion of a short lesson with examples before the exercises.</p>
+
+<h2>Trade-offs I chose</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Decisions and reasons">
+<table>
+  <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
+  <tbody>
+    <tr><td>First-try answers kept apart from answers after help</td><td>Help can't inflate a level, a streak or a "mastered" label.</td></tr>
+    <tr><td>Small samples tagged "early indication"</td><td>A parent shouldn't read a trend into five questions.</td></tr>
+    <tr><td>Word problems in two steps: choose the operation, then calculate</td><td>The cheapest way to tell "wrong operation" from "wrong sum".</td></tr>
+    <tr><td>No accounts, no tracking, progress stays on the device</td><td>It's a child's data. Accounts and sync wait until losing data on one device really hurts.</td></tr>
+    <tr><td>Lessons start as a pilot of 8 skills</td><td>Teaching content needs a teacher's eye, so I get the format right on a few before writing 50.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Quality evidence</h2>
+<ul class="plain">
+  <li>Every question generator is tested at every level, and for core arithmetic the stored answer is checked against an independent calculation from the question text.</li>
+  <li>160 browser tests run in Chromium and WebKit (Safari's engine), and CI runs them on every pull request.</li>
+  <li>I deliberately broke the app to check the tests noticed. That exposed one of my own tests that was silently testing nothing.</li>
+</ul>
+<h3>What the tests found</h3>
+<ul class="plain">
+  <li>The parent view scrolled sideways on phones.</li>
+  <li>The progress chart scrolled sideways on a 320px screen.</li>
+  <li>The progress bar never told screen readers how far through a round the child was.</li>
+  <li>Some addition and subtraction word problems could have an answer of 0.</li>
+</ul>
+
+<h2>What is still unproven</h2>
+<ul class="plain">
+  <li>Real devices: testing so far is on Chrome and emulated phone sizes.</li>
+  <li>Sustained real use: only a few sessions so far.</li>
+  <li>Content review: a teacher hasn't reviewed the questions or the 8 pilot lessons, and whether the lessons help is not yet shown.</li>
+  <li>A screen-reader pass and a colour contrast audit.</li>
+</ul>
+
+<h2>How AI was used</h2>
+<p>Claude Code wrote the code, tests and documentation. I decided what to build, in what order, what "done" meant and what was safe to ship. It made mistakes I had to catch, such as scripts that silently did nothing, so I treated it like a fast developer who needs clear acceptance criteria and a test suite.</p>
+
+<h2>Next</h2>
+<p>A printable one-page report for parents' evening, teacher review of the lessons, and a "why" for more skills. The full roadmap is in the <a href="https://github.com/Jameswh91/year4-maths/blob/main/ROADMAP.md" rel="noopener">repository</a>.</p>
+</article>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 James Whittle-Hall. Independent projects, built in my own time.</p>
+    <p>AI-assisted development is stated on every project page.</p>
+  </div>
+</footer>
+</body>
+</html>

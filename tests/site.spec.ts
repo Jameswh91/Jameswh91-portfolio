@@ -35,14 +35,18 @@ for (const p of PAGES) {
     expect(errors).toEqual([]);
   });
 
-  test(`${p.path} has no serious accessibility violations`, async ({ page }) => {
-    await page.goto(p.path);
-    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
-    const bad = results.violations
-      .filter((v) => v.impact === "serious" || v.impact === "critical")
-      .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
-    expect(bad).toEqual([]);
-  });
+  // Both colour schemes are checked: the dark theme has its own palette. Reduced motion keeps the entrance fade from skewing contrast readings.
+  for (const scheme of ["light", "dark"] as const) {
+    test(`${p.path} has no serious accessibility violations (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+      await page.goto(p.path);
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+      const bad = results.violations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
+      expect(bad).toEqual([]);
+    });
+  }
 
   test(`${p.path} has a title, description and a skip link`, async ({ page }) => {
     await page.goto(p.path);

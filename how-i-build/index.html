@@ -114,6 +114,26 @@
   <li><strong>It is public where it can be.</strong> The Year 4 Maths lifecycle, rules, agents and skills are in a <a href="https://github.com/Jameswh91/year4-maths" rel="noopener">public repository</a>, under <code>.claude/</code> and <code>docs/</code>. Footy Finder's code is private.</li>
 </ul>
 
+<h2 id="teams-h">Where the teams connect</h2>
+<p>Every handoff in the lifecycle has the same shape: <strong>a written artefact passes across, and the receiving team can check it and say no</strong>. The artefact is the contract between teams, so nobody builds, announces or supports something against a moving or unwritten target. These are the three handoffs I would design first. Here, an agent plays the receiving team, so they are hypotheses about people until tested with people.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="The three handoffs between teams, what crosses each and how it is checked">
+<table class="stack">
+  <thead><tr><th scope="col">Handoff</th><th scope="col">What crosses</th><th scope="col">How the receiver checks it</th><th scope="col">What exists today</th></tr></thead>
+  <tbody>
+    <tr><td>Product to engineering and QE, at the plan</td><td data-label="What crosses">Intent, a spec with numbered acceptance criteria, and a mock where there is a screen</td><td data-label="How the receiver checks it">Engineering challenges the plan against the real code. QE writes test cases from the criteria, never the code, and can contest a criterion before it is merged. Merging the plan is the acceptance.</td><td data-label="What exists today">Plans of record in both projects, with a challenge step. Not yet run between separate people.</td></tr>
+    <tr><td>Product to marketing, at merge and release</td><td data-label="What crosses">The merged pull requests and release notes drafted from them, with every claim traced to a source</td><td data-label="How the receiver checks it">Marketing owns voice and wording. Product owns whether each claim is true. A claims check marks each one supported, overstated, unsupported or unverifiable before anything is approved.</td><td data-label="What exists today">One run on Year 4 Maths: 14 claims, 3 flagged on the first pass, none caught late. An agent stood in for marketing.</td></tr>
+    <tr><td>Product and engineering to support, at release</td><td data-label="What crosses">What changed in behaviour, known issues, and who to escalate to</td><td data-label="How the receiver checks it">Support reads the note and says whether they could answer a customer's question from it. If not, the release is not ready.</td><td data-label="What exists today">Nothing yet. Neither project has a support team or enough users to test it.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>How I would test it with real teams</h3>
+<ul class="plain">
+  <li><strong>Plan handoff:</strong> count acceptance criteria that change after the plan is merged, and how many are disputed between QE and engineering. Fewer of both means the plan is doing its job.</li>
+  <li><strong>Release handoff:</strong> count claims that marketing or support find wrong after approval. The target is none, and a late catch means the claims check missed something.</li>
+  <li><strong>Support handoff:</strong> in the first week after a release, count questions support could not answer from the release note.</li>
+</ul>
+
 <h2>What I would bring to a team</h2>
 <p>Running every role myself has shown me what the process needs. This is how I would set it up with a team. It is an approach, not a measured result.</p>
 <ul class="plain">
@@ -134,7 +154,7 @@
 <ul class="plain">
   <li><strong>That it is faster or safer than a conventional lifecycle.</strong> I have not measured cycle time or defect rates against a baseline, so I cannot yet say by how much, or whether, it helps.</li>
   <li><strong>One run of the release experiment.</strong> The first run is encouraging, but one run is not a trend.</li>
-  <li><strong>Handoffs between people.</strong> I hold every role, so what is tested is the checks, not the handoffs between a product owner, an engineer and a reviewer.</li>
+  <li><strong>Handoffs between people.</strong> I hold every role, so what is tested is the checks, not the handoffs between a product owner, an engineer and a reviewer. <a href="#teams-h">The handoffs above</a> are designs to test, not results.</li>
   <li><strong>Thin plan history.</strong> Year 4 Maths has two features built from a plan of record, and Footy Finder has one plan, for distance search, which is accepted and not yet built.</li>
 </ul>
 

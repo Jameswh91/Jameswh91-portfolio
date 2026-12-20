@@ -11,6 +11,7 @@ const CASE_STUDIES = [
 const PAGES = [
   { path: "/", h1: /complex data and operational problems/, section: null },
   { path: "/work/", h1: /^Product Lab$/, section: "Product Lab" },
+  { path: "/how-i-build/", h1: /software lifecycle for working with AI/, section: "How I build" },
   { path: "/about/", h1: /Complex data, busy users/, section: "About" },
   { path: "/contact/", h1: /Let's talk/, section: "Contact" },
   ...CASE_STUDIES,
@@ -149,7 +150,7 @@ test("the same sticky navigation is on every page and marks where you are", asyn
   for (const p of PAGES) {
     await page.goto(p.path);
     const nav = page.getByRole("navigation", { name: "Primary" });
-    await expect(nav.getByRole("link")).toHaveText(["Product Lab", "About", "Contact"]);
+    await expect(nav.getByRole("link")).toHaveText(["Product Lab", "How I build", "About", "Contact"]);
     const current = nav.locator('[aria-current="page"]');
     if (p.section) await expect(current).toHaveText(p.section);
     else await expect(current).toHaveCount(0);
@@ -233,4 +234,12 @@ test("the market table stacks into cards on a phone so no column is hidden", asy
   const hidden = await wrap.evaluate((el) => el.scrollWidth - el.clientWidth);
   if (isMobile) expect(hidden, "table scrolls sideways on a phone").toBeLessThanOrEqual(1);
   await expect(page.locator("table.stack td[data-label]")).toHaveCount(20);
+});
+
+test("How I build sets out the lifecycle, the controls, the evidence and what is unproven", async ({ page }) => {
+  await page.goto("/how-i-build/");
+  for (const name of ["The lifecycle", "The controls", "Same pattern, two projects", "Evidence so far", "What I would bring to a team", "What is still unproven", "How AI was used"]) {
+    await expect(page.getByRole("heading", { level: 2, name }), name).toBeVisible();
+  }
+  await expect(page.locator("ol.stages > li")).toHaveCount(8);
 });

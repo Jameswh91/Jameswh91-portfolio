@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I build | James Whittle-Hall</title>
+<meta name="description" content="An AI-assisted software lifecycle with the controls built in: scored ideas, plans of record, independent checks by fresh agents, and a human gate on every outward action. Shown on two real projects.">
+<meta property="og:title" content="How I build | James Whittle-Hall">
+<meta property="og:description" content="An AI-assisted software lifecycle with the controls built in: scored ideas, plans of record, independent checks by fresh agents, and a human gate on every outward action. Shown on two real projects.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://james-whittle-hall.vercel.app/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="James Whittle-Hall, Senior Product Manager: I turn complex data and operational problems into products people can use.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="/">James Whittle-Hall</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/work/">Product Lab</a></li>
+        <li><a href="/how-i-build/" aria-current="page">How I build</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<article>
+<p class="eyebrow">How I build</p>
+<h1>A software lifecycle for working with AI, with the controls built in.</h1>
+<p class="lede">I treat an AI coding agent as a fast developer, and the lifecycle around it as the product I am improving. Two of my projects run the same pattern at different sizes.</p>
+
+<h2>The idea</h2>
+<p>An agent writes code quickly and is wrong in confident ways. So the process has to supply what the agent lacks: a clear definition of done before any code, checks that do not share the author's blind spots, and a person who confirms every action that leaves the repository. I decide what to build, in what order, what "done" means and what is safe to ship. The agent never approves its own work and never merges.</p>
+<p>The same thinking runs through my day job, where I introduced a structured lifecycle and a Claude-based workflow that turns an idea into a specification, acceptance criteria and test cases before development starts. <a href="/about/#exp-h">More on About</a>.</p>
+
+<h2>The lifecycle</h2>
+<p>Each stage produces something a person can inspect, and each ends at a gate.</p>
+<ol class="stages">
+  <li>
+    <h3>Capture and score the idea</h3>
+    <p>Ideas are scored on reach, impact and confidence. In Footy Finder, anything tagged safety, data loss, security or regulatory jumps the queue. In Year 4 Maths, ideas live on a separate branch that is never merged, and are ranked in a dashboard.</p>
+  </li>
+  <li>
+    <h3>Size it against merged work</h3>
+    <p>An idea gets 1 to 5 points by comparison with real merged work, not by guessing hours. A 5 is a flag to break the idea down. Both projects keep a table of anchor examples taken from their own history.</p>
+  </li>
+  <li>
+    <h3>Write the plan of record</h3>
+    <p>A folder holds the intent, a spec with numbered acceptance criteria, and a mock where there is a screen. The plan arrives as its own pull request, and <strong>merging it is the acceptance</strong>. Numbers never change after merge: a removed criterion is struck through in place, not renumbered.</p>
+  </li>
+  <li>
+    <h3>Write test cases from the spec, never the code</h3>
+    <p>Test cases are traced to the acceptance criteria. If the tests came from the code, they would only confirm what the code already does.</p>
+  </li>
+  <li>
+    <h3>Challenge the plan</h3>
+    <p>A review checks the plan's claims against the actual code. Then a fresh, read-only agent tries to <strong>contradict</strong> each claim and answers confirmed, contradicted or unverifiable. It has not seen the author's reasoning, so it is not shaped by it.</p>
+  </li>
+  <li>
+    <h3>Build, tests first</h3>
+    <p>Failing tests, then the implementation. A separate test-writing agent writes tests only and never touches application code. If it finds a bug it reports it and does not work around it. A review agent checks the diff against the project's written conventions before a pull request is opened.</p>
+  </li>
+  <li>
+    <h3>Verify</h3>
+    <p>CI is the gate: lint, types, tests with a coverage floor, accessibility checks and, where there is a database, tests of who can read and write what. In Year 4 Maths there is also a QE review that tests the pull request against its acceptance criteria on a running copy, and a fresh agent tries to contradict the findings. The verdict is posted only after I confirm the exact text.</p>
+  </li>
+  <li>
+    <h3>Release safely</h3>
+    <p>Footy Finder has a release checklist for the steps that cause incidents: apply the SQL to the live database before the code that reads it, read back what was applied, and a weekly job, built but not yet switched on, is meant to compare the live schema with the files. Year 4 Maths drafts release notes, runs a mechanical lint, then has an agent mark each claim as supported, overstated, unsupported or unverifiable before I approve the wording.</p>
+  </li>
+</ol>
+
+<h2>The controls</h2>
+<ul class="plain">
+  <li><strong>One pattern, everywhere.</strong> A skill drafts from sources of truth, a mechanical check catches the cheap errors, a fresh agent tries to contradict the result, and I approve the exact outward action.</li>
+  <li><strong>Independence without a second person.</strong> I hold every role, so independence comes from fresh agents that did not write the thing they are checking.</li>
+  <li><strong>A human gate on anything outward.</strong> Nothing is merged, deployed, applied to the live database, posted or sent without me confirming that exact action.</li>
+  <li><strong>An agent's report is data, not fact.</strong> Its findings are checked before they are acted on. In one run, an agent wrongly doubted a claim that the code proved true.</li>
+  <li><strong>Conventions are written down.</strong> They live in rules the agents read and are updated in the same pull request as the behaviour they describe.</li>
+</ul>
+
+<h2>Same pattern, two projects</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="How the lifecycle differs between Footy Finder and Year 4 Maths">
+<table class="stack">
+  <thead><tr><th scope="col">Practice</th><th scope="col">Footy Finder</th><th scope="col">Year 4 Maths</th></tr></thead>
+  <tbody>
+    <tr><td>What it is</td><td data-label="Footy Finder">A web service with accounts, a database and moderation</td><td data-label="Year 4 Maths">A static site with no server, where a child's data stays on the device</td></tr>
+    <tr><td>Ideas</td><td data-label="Footy Finder">A scored queue in the roadmap, with overrides for safety, data loss, security and regulatory work</td><td data-label="Year 4 Maths">A separate branch, ranked in a dashboard</td></tr>
+    <tr><td>Independent checks</td><td data-label="Footy Finder">A plan-challenger agent and a review agent, plus database tests for access rules</td><td data-label="Year 4 Maths">A spec reviewer, a QE validator and a claims checker, all fresh agents</td></tr>
+    <tr><td>Release control</td><td data-label="Footy Finder">SQL to the live database first, a read-back, and a weekly drift check that is built but not yet switched on</td><td data-label="Year 4 Maths">Release notes with every claim traced to a source, and a record of the approval</td></tr>
+    <tr><td>What the risk shapes</td><td data-label="Footy Finder">Safety and data access, so the process centres on the database</td><td data-label="Year 4 Maths">A child's data and honest claims, so it centres on privacy and wording</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Evidence so far</h2>
+<ul class="plain">
+  <li><strong>The checks find real problems.</strong> On Footy Finder the database tests found that a signed-in user could set their own admin flag, and that messaging rate limits could be bypassed by writing to the tables directly. Both are fixed. <a href="/work/footy-finder/">The case study has the detail</a>.</li>
+  <li><strong>The claims check earns its place.</strong> In the first release run, covering 58 pull requests and 14 claims, it marked 3 claims overstated or unsupported on the first pass. The notes record two of them, including an "every answer" overstatement I had written from the row text. There were no late catches after approval.</li>
+  <li><strong>The process was introduced when it paid for itself.</strong> About 50 pull requests of Year 4 Maths were built in the first 12 days. I added the lifecycle on 14 December, once the product was big enough to need it, and sized new ideas against the 54 pull requests already merged.</li>
+  <li><strong>It is public where it can be.</strong> The Year 4 Maths lifecycle, rules, agents and skills are in a <a href="https://github.com/Jameswh91/year4-maths" rel="noopener">public repository</a>, under <code>.claude/</code> and <code>docs/</code>. Footy Finder's code is private.</li>
+</ul>
+
+<h2>What I would bring to a team</h2>
+<p>The Year 4 Maths repository records what would change for a team of five, rather than assuming it transfers.</p>
+<ul class="plain">
+  <li><strong>Named owners.</strong> The brand voice and the claims rules need an owner. Here it is me. In a team it is probably product marketing, with product approving claims.</li>
+  <li><strong>A real audit trail.</strong> Approvals are recorded in the repository, so changes to copy go through review like code.</li>
+  <li><strong>Drafts first.</strong> Connecting an agent to email or social accounts is a separate decision with its own credential and a stricter gate. It should start as "create a draft".</li>
+  <li><strong>People for regulated claims.</strong> Privacy, accessibility, safety and anything about children need a qualified human. An agent can only check consistency.</li>
+  <li><strong>Measure owner minutes.</strong> The test is whether checking costs less time than doing the work by hand.</li>
+</ul>
+
+<h2>What is still unproven</h2>
+<ul class="plain">
+  <li><strong>That it is faster or safer than a conventional lifecycle.</strong> I have not measured cycle time or defect rates against a baseline, so I cannot yet say by how much, or whether, it helps.</li>
+  <li><strong>One run of the release experiment.</strong> The first run is encouraging, but one run is not a trend.</li>
+  <li><strong>Handoffs between people.</strong> I hold every role, so what is tested is the checks, not the handoffs between a product owner, an engineer and a reviewer.</li>
+  <li><strong>Thin plan history.</strong> Year 4 Maths has two features built from a plan of record, and Footy Finder has one plan, for distance search, which is accepted and not yet built.</li>
+</ul>
+
+<h2>How AI was used</h2>
+<p>Claude drafted this page from the two repositories' own process documents, and I checked every claim against them and chose what to include.</p>
+
+<p class="page-links"><a href="/work/">See the projects →</a> · <a href="/contact/">Get in touch →</a></p>
+</article>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 James Whittle-Hall. Independent projects, built in my own time.</p>
+  </div>
+</footer>
+</body>
+</html>

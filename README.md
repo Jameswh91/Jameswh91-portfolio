@@ -24,4 +24,5 @@ npm run test:launch   # before going live: fails while any placeholder is left i
 ## Writing rules for this site
 - Every metric and claim must be traceable to a repository, a test run or a person who said it.
 - Every project page states how AI was used and what is still unproven.
+- Roadmaps and commercial ideas are labelled as hypotheses. No price, market size or competitor claim appears unless it has been tested or sourced.
 - No employer, customer or confidential material.

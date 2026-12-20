@@ -105,8 +105,16 @@
 <h2>How AI was used</h2>
 <p>Twice. Claude Code wrote the code, tests and documentation, and I decided what to build and what the review step must protect against. Inside the product, Claude is the interface (the planner, through MCP) and the reader of cookbook pages (through the API, with a fixed instruction set that favours blank over invented). In both roles I treat it as capable and fallible, which is why the importer's output goes through deterministic checks and a human before it is stored.</p>
 
-<h2>Next</h2>
-<p>Capture the source book and page, ingredient groups and related-recipe links. Report what the correction log shows, then tune the checks from it. A hosted version for a phone.</p>
+<h2>Where it goes</h2>
+<p>The aim is a weekly meal planner that starts from the cookbooks a household already owns. It only becomes a product if the photo importer is measurably faster than typing, so that comes first.</p>
+<div class="horizons">
+  <div><h3>Now: measure the importer</h3><ul class="plain"><li>Report what the correction log shows, then tune the confidence cut-offs from it.</li><li>Capture the source book and page for each recipe.</li></ul></div>
+  <div><h3>Next: reach a phone</h3><ul class="plain"><li>A hosted version with sign-in, so it works from a phone and not only through Claude desktop.</li><li>Ingredient groups and related-recipe links.</li></ul></div>
+  <div><h3>Later: more households</h3><ul class="plain"><li>More than one household, each with its own private recipes.</li><li>Hand the shopping list to a grocer.</li></ul></div>
+</div>
+<h3>Commercial path</h3>
+<dl class="facts facts--wide"><dt>Who pays</dt><dd>Households that cook from printed cookbooks and plan their week ahead.</dd><dt>Model</dt><dd>A subscription for the hosted version. The photo import is the feature with a running cost, because each page goes through a model, so I would meter it and not make it unlimited. Handing the shopping list to a grocer is a possible second stream.</dd><dt>Price</dt><dd>Not set. I have not measured what it costs to import a page, and that comes first.</dd><dt>Riskiest assumption</dt><dd>That reviewing the fields the importer flags is faster and less irritating than typing the recipe, and that its accuracy is good enough to trust.</dd><dt>Cheapest test</dt><dd>Import 20 real cookbook pages, time the review against typing them, and read the correction rate from the log.</dd><dt>Success measure</dt><dd>Minutes per recipe with import and review against typing, and corrections per page.</dd><dt>Before launch</dt><dd>Recipes in printed books belong to their authors. A hosted version would keep each household's recipes private to them, and I would want that checked.</dd></dl>
+<p class="note">These are hypotheses, not findings. No price has been tested with anyone.</p>
 
 <details class="appendix">
   <summary>Technical appendix: quality evidence</summary>

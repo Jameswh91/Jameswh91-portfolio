@@ -177,3 +177,22 @@ test("Product Lab, About and Contact are their own pages, not sections of the ho
   await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "About" }).click();
   await expect(page).toHaveURL(/\/about\/$/);
 });
+
+test("each case study sets out a roadmap and a commercial path, labelled as hypotheses", async ({ page }) => {
+  for (const p of CASE_STUDIES) {
+    await page.goto(p.path);
+    await expect(page.getByRole("heading", { level: 2, name: "Where it goes" }), p.path).toBeVisible();
+    await expect(page.locator(".horizons > div"), p.path).toHaveCount(3);
+    await expect(page.getByRole("heading", { level: 3, name: "Commercial path" }), p.path).toBeVisible();
+    for (const term of ["Who pays", "Model", "Price", "Riskiest assumption", "Cheapest test", "Success measure"]) {
+      await expect(page.locator("dl.facts--wide dt", { hasText: term }).first(), `${p.path} ${term}`).toBeVisible();
+    }
+    await expect(page.getByText("These are hypotheses, not findings.")).toBeVisible();
+  }
+});
+
+test("the Product Lab compares every project's route to market in one table", async ({ page }) => {
+  await page.goto("/work/");
+  await expect(page.getByRole("heading", { level: 2, name: "Taking them to market" })).toBeVisible();
+  await expect(page.locator("table tbody tr")).toHaveCount(5);
+});

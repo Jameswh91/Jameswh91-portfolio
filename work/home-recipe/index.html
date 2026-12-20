@@ -40,7 +40,7 @@
 </div>
 
 <dl class="facts">
-  <dt>Role</dt><dd>Product owner and QA. Built by directing an AI coding agent (Claude Code), over three days in October 2026 by the repository's history.</dd>
+  <dt>Role</dt><dd>Product owner and QA. Built by directing an AI coding agent (Claude Code), over three days in October 2026 by the repository's history, and restyled in December 2026.</dd>
   <dt>Users</dt><dd>One household: whoever plans the week, and the people who eat the plan, each with their own portion sizes and daily calorie target.</dd>
   <dt>Status</dt><dd>Built and tested, and single-user. It sits behind a password, so there is no public site.</dd>
   <dt>Links</dt><dd><a href="https://github.com/Jameswh91/home_recipe" rel="noopener">Code</a></dd>
@@ -51,12 +51,16 @@
   <li>Twelve tools let Claude browse, add, edit, rate and delete recipes, and manage the people who eat the plan.</li>
   <li>Claude saves a whole week's plan in one call, with a portion for each person on each meal. A failure leaves the old plan untouched.</li>
   <li>It builds a shopping list for the planned meals, scaled to the servings actually eaten, merged across recipes and grouped by supermarket aisle.</li>
-  <li>A small web app shows the week with calories per person against their target, and a tick-off shopping list. It is read-only, because the planning happens in chat.</li>
+  <li>A small web app shows the week with calories per person against their target, and a tick-off shopping list with a progress count. It is read-only, because the planning happens in chat. It is dark by default, with a light theme.</li>
   <li>The same web app imports a recipe from a photo of a cookbook page.</li>
 </ul>
 <figure class="shot">
-  <img src="/images/recipe-plan.webp" width="1100" height="640" loading="lazy" decoding="async" alt="The week view of Home Recipe listing each day's breakfast and dinner with time and calories, and each person's calories for the day against their target.">
+  <img src="/images/recipe-plan.webp" width="1100" height="1000" loading="lazy" decoding="async" alt="The week view of Home Recipe on a dark background. Each day lists its breakfast, lunch and dinner with time and calories, and a bar for each person's calories for the day filling towards their target.">
   <figcaption><strong>The week, with calories against each person's target.</strong> Claude writes the plan in conversation and this page shows it. Sample data: the people, recipes and numbers are invented.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="/images/recipe-shopping.webp" width="1400" height="1459" loading="lazy" decoding="async" alt="Two phone screens of the Home Recipe shopping list. The first shows 25 of 30 items left with a progress bar and the Bakery and Dairy and Eggs aisles, with ticked items struck through. The second is scrolled to the Fruit and Veg aisle.">
+  <figcaption><strong>The shopping list, on a phone.</strong> Quantities are scaled to the servings actually eaten, merged across recipes and grouped by aisle. Ticks are saved in the browser, so the phone in the shop keeps its own. Sample data, with some items ticked off.</figcaption>
 </figure>
 
 <h2>How the importer decides what to trust</h2>
@@ -69,7 +73,7 @@
 </ul>
 <p>A failed check always beats a confident model. The overall score weights the average of all groups with the weakest of the four that must be right (name, servings, ingredients, method), so one bad critical field cannot hide behind good ones. The model is also told to return nothing and lower its confidence rather than guess, except for fields marked as inferred, such as meal type and difficulty.</p>
 <figure class="shot">
-  <img src="/images/recipe-review.webp" width="1400" height="1482" loading="lazy" decoding="async" alt="Two phone screens of the Home Recipe review form: an ingredient with no quantity flagged in red under an ingredients group scored 60 percent, and a nutrition group scored 30 percent with the warning that macros add up to more calories than the total.">
+  <img src="/images/recipe-review.webp" width="1400" height="1459" loading="lazy" decoding="async" alt="Two phone screens of the Home Recipe review form in its dark theme: an ingredient with no quantity flagged in red under an ingredients group scored 60 percent, and a nutrition group scored 30 percent with the warning that macros add up to more calories than the total. A Confirm and save button at the bottom shows 3 unreviewed.">
   <figcaption><strong>The review step (sample page, invented recipe).</strong> The unreadable stock quantity is flagged, and the nutrition group is capped at 30% because the sample's macros exceed its calories. I made the sample to show the checks working. A flagged group stays highlighted until someone marks it "Looks right", and the save button shows how many are still unreviewed.</figcaption>
 </figure>
 <p>Every import is logged: the model's original answer, what was confirmed, which fields were changed and the token cost. One query then shows which fields need the most correcting, which is how the checks and the prompt can be improved with evidence.</p>

@@ -77,6 +77,7 @@ p { margin: 0 0 1.1rem; }
 .proof strong { display: block; color: var(--fg); font-size: 1.02rem; margin-bottom: .15rem; }
 main > section:first-child { max-width: 52rem; }
 main > section + section { margin-top: 1rem; }
+main > section:first-child:has(.cards) { max-width: none; }
 main > section:has(.cards) > h2 { margin-top: 5rem; }
 .note { color: var(--muted); font-size: .98rem; }
 
@@ -233,3 +234,12 @@ main > article > h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); }
 ol.stages > li::before { background: linear-gradient(135deg, var(--accent), #9b7bff); }
 .brief-grid div { position: relative; }
 .brief-grid div::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; border-radius: var(--radius) var(--radius) 0 0; background: linear-gradient(90deg, var(--accent), #9b7bff, transparent); opacity: .8; }
+
+/* A lone last card (when the count leaves the bento pattern with one over) becomes a wide feature card. */
+@media (min-width: 800px) {
+  .card:last-child:nth-child(4n + 1) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 2rem; align-content: center; align-items: start; }
+  .card:last-child:nth-child(4n + 1) > a:first-child { grid-column: 1; grid-row: 1 / span 4; }
+  .card:last-child:nth-child(4n + 1) .thumb { margin: 0; }
+  .card:last-child:nth-child(4n + 1) > :not(a:first-child) { grid-column: 2; }
+  .card:last-child:nth-child(4n + 1) h3 { align-self: end; font-size: 1.5rem; }
+}

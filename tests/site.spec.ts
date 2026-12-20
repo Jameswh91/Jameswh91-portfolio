@@ -6,6 +6,7 @@ const CASE_STUDIES = [
   { path: "/work/year-4-maths/", h1: /Year 4 Maths/, section: "Product Lab" },
   { path: "/work/footy-finder/", h1: /Footy Finder/, section: "Product Lab" },
   { path: "/work/darts-tracker/", h1: /Darts Tracker/, section: "Product Lab" },
+  { path: "/work/home-recipe/", h1: /Home Recipe/, section: "Product Lab" },
 ];
 const PAGES = [
   { path: "/", h1: /complex data and operational problems/, section: null },

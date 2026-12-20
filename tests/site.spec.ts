@@ -196,3 +196,15 @@ test("the Product Lab compares every project's route to market in one table", as
   await expect(page.getByRole("heading", { level: 2, name: "Taking them to market" })).toBeVisible();
   await expect(page.locator("table tbody tr")).toHaveCount(5);
 });
+
+test("About sets out work experience as a timeline of roles", async ({ page }) => {
+  await page.goto("/about/");
+  await expect(page.getByRole("heading", { level: 2, name: "Experience" })).toBeVisible();
+  await expect(page.locator(".role h3")).toHaveText([
+    "Senior Product Manager",
+    "Engineering Delivery Lead and Product Owner",
+    "Data Analyst and QA Tester",
+    "Operations Officer",
+    "Earlier career",
+  ]);
+});

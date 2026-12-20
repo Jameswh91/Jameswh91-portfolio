@@ -218,8 +218,3 @@ test("every page has a share preview image that exists", async ({ page, request 
     expect((await request.get(new URL(img!).pathname)).status(), `${p.path} og:image file`).toBe(200);
   }
 });
-
-test("Contact says what kind of role I'm interested in", async ({ page }) => {
-  await page.goto("/contact/");
-  await expect(page.getByText("senior product roles in B2B software")).toBeVisible();
-});

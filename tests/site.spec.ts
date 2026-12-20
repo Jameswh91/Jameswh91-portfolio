@@ -208,3 +208,13 @@ test("About sets out work experience as a timeline of roles", async ({ page }) =
     "Earlier career",
   ]);
 });
+
+test("every page has a share preview image that exists", async ({ page, request }) => {
+  for (const p of PAGES) {
+    await page.goto(p.path);
+    const img = await page.locator('meta[property="og:image"]').getAttribute("content");
+    expect(img, p.path).toMatch(/^https:\/\/.+\/images\/og\.png$/);
+    expect(await page.locator('meta[name="twitter:card"]').getAttribute("content"), p.path).toBe("summary_large_image");
+    expect((await request.get(new URL(img!).pathname)).status(), `${p.path} og:image file`).toBe(200);
+  }
+});

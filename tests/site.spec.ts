@@ -184,7 +184,7 @@ test("each case study sets out a roadmap and a commercial path, labelled as hypo
     await expect(page.getByRole("heading", { level: 2, name: "Where it goes" }), p.path).toBeVisible();
     await expect(page.locator(".horizons > div"), p.path).toHaveCount(3);
     await expect(page.getByRole("heading", { level: 3, name: "Commercial path" }), p.path).toBeVisible();
-    for (const term of ["Who pays", "Model", "Price", "Riskiest assumption", "Cheapest test", "Success measure"]) {
+    for (const term of ["Who pays", "Model", "Price", "Riskiest assumption", "Usefulness test", "Payment test", "Success measure"]) {
       await expect(page.locator("dl.facts--wide dt", { hasText: term }).first(), `${p.path} ${term}`).toBeVisible();
     }
     await expect(page.getByText("These are hypotheses, not findings.")).toBeVisible();
@@ -217,4 +217,20 @@ test("every page has a share preview image that exists", async ({ page, request 
     expect(await page.locator('meta[name="twitter:card"]').getAttribute("content"), p.path).toBe("summary_large_image");
     expect((await request.get(new URL(img!).pathname)).status(), `${p.path} og:image file`).toBe(200);
   }
+});
+
+test("the home page puts professional highlights above the featured work", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("list", { name: "Professional highlights" }).getByRole("listitem")).toHaveCount(3);
+  const beyond = await page.locator("#beyond-h").boundingBox();
+  const featured = await page.locator("#featured-h").boundingBox();
+  expect(beyond!.y).toBeLessThan(featured!.y);
+});
+
+test("the market table stacks into cards on a phone so no column is hidden", async ({ page, isMobile }) => {
+  await page.goto("/work/");
+  const wrap = page.locator(".table-wrap").first();
+  const hidden = await wrap.evaluate((el) => el.scrollWidth - el.clientWidth);
+  if (isMobile) expect(hidden, "table scrolls sideways on a phone").toBeLessThanOrEqual(1);
+  await expect(page.locator("table.stack td[data-label]")).toHaveCount(20);
 });

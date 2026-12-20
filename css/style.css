@@ -144,12 +144,25 @@ ul.plain { padding-left: 1.2rem; margin: 0 0 1.1rem; }
 ul.plain li { margin: .35rem 0; padding-left: .2rem; }
 ul.plain li::marker { color: var(--accent); }
 
+.proof.proof--3 { margin-top: 1.25rem; }
+@media (min-width: 960px) { .proof.proof--3 { grid-template-columns: repeat(3, 1fr); } }
+main > section:has(.proof--3) { max-width: none; }
+main > section:has(.proof--3) > p { max-width: var(--measure); }
+
 table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: .98rem; }
 th, td { text-align: left; vertical-align: top; padding: .8rem 1rem .8rem 0; border-bottom: 1px solid var(--line); }
 th { font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 td:first-child { font-weight: 550; }
 .table-wrap { overflow-x: auto; }
 .table-wrap:focus-visible { outline-offset: 0; }
+/* Comparison tables that read as stacked cards on phones, so no column is hidden off to the side */
+@media (max-width: 719px) {
+  table.stack, .stack tbody, .stack tr, .stack td { display: block; }
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .stack tr { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: .9rem 1rem; margin-bottom: .9rem; }
+  .stack td { border: 0; padding: .35rem 0; }
+  .stack td[data-label]::before { content: attr(data-label); display: block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+}
 
 figure.shot { margin: 2.25rem 0; }
 figure.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-img, none); }

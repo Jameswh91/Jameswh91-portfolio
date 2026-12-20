@@ -238,7 +238,7 @@ test("the market table stacks into cards on a phone so no column is hidden", asy
 
 test("How I build sets out the lifecycle, the controls, the evidence and what is unproven", async ({ page }) => {
   await page.goto("/how-i-build/");
-  for (const name of ["The lifecycle", "The controls", "Same pattern, two projects", "Evidence so far", "What I would bring to a team", "What is still unproven", "How AI was used"]) {
+  for (const name of ["In short", "The lifecycle", "The controls", "Same pattern, two projects", "Evidence so far", "What I would bring to a team", "What is still unproven", "How AI was used"]) {
     await expect(page.getByRole("heading", { level: 2, name }), name).toBeVisible();
   }
   await expect(page.locator("ol.stages > li")).toHaveCount(8);

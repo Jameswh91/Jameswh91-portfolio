@@ -4,7 +4,7 @@ Plain static HTML and CSS. No build step, no framework, no tracking.
 
 - `index.html`: home (proposition, how I work, selected work, about, contact)
 - `work/<project>/index.html`: one case study per project
-- `css/style.css`: the only stylesheet (light and dark, system fonts)
+- `css/style.css`: the only stylesheet (light and dark). Tokens at the top set the palette; Inter is self-hosted in `css/fonts/` (SIL Open Font License), so there are no external requests
 - `images/`: screenshots of the projects (WebP). Year 4 Maths and Darts Tracker progress screens use sample data, Footy Finder screenshots come from a local copy on test data, and no screenshot shows a real person's data.
 
 ## Run it

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Recipe: case study | James Whittle-Hall</title>
+<meta name="description" content="Case study: a recipe database Claude can plan a week from, with a photo importer that treats the model's confidence as something to check, not trust.">
+<meta property="og:title" content="Home Recipe: case study | James Whittle-Hall">
+<meta property="og:description" content="Case study: a recipe database Claude can plan a week from, with a photo importer that treats the model's confidence as something to check, not trust.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="/">James Whittle-Hall</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/work/" aria-current="page">Product Lab</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<a class="back" href="/work/">← Product Lab</a>
+<article>
+<p class="eyebrow">Case study · Independent project</p>
+<h1>Home Recipe</h1>
+<p class="lede">A recipe database that Claude can plan a week of meals from, and a photo importer that treats the model's confidence as something to check and not something to trust.</p>
+
+<div class="brief-grid">
+  <div><h2>Problem</h2><p>Turning a shelf of cookbooks into a weekly plan and a shopping list is slow by hand: retyping recipes, scaling portions for each person, and merging ingredients across meals.</p></div>
+  <div><h2>Decision</h2><p>Put the recipes in a database and let Claude do the planning in conversation, through an MCP server. Read cookbook pages from photos, but never save what the model read until a person has reviewed the parts it was unsure about.</p></div>
+  <div><h2>What it shows</h2><p>Designing around an unreliable model: deterministic checks on its output, human review, and a log that measures where it is wrong.</p></div>
+</div>
+
+<dl class="facts">
+  <dt>Role</dt><dd>Product owner and QA. Built by directing an AI coding agent (Claude Code), over three days in October 2026 by the repository's history.</dd>
+  <dt>Users</dt><dd>One household: whoever plans the week, and the people who eat the plan, each with their own portion sizes and daily calorie target.</dd>
+  <dt>Status</dt><dd>Built and tested, and single-user. It sits behind a password, so there is no public site.</dd>
+  <dt>Links</dt><dd><a href="https://github.com/Jameswh91/home_recipe" rel="noopener">Code</a></dd>
+</dl>
+
+<h2>What it does</h2>
+<ul class="plain">
+  <li>Twelve tools let Claude browse, add, edit, rate and delete recipes, and manage the people who eat the plan.</li>
+  <li>Claude saves a whole week's plan in one call, with a portion for each person on each meal. A failure leaves the old plan untouched.</li>
+  <li>It builds a shopping list for the planned meals, scaled to the servings actually eaten, merged across recipes and grouped by supermarket aisle.</li>
+  <li>A small web app shows the week with calories per person against their target, and a tick-off shopping list. It is read-only, because the planning happens in chat.</li>
+  <li>The same web app imports a recipe from a photo of a cookbook page.</li>
+</ul>
+<figure class="shot">
+  <img src="/images/recipe-plan.webp" width="1100" height="640" loading="lazy" decoding="async" alt="The week view of Home Recipe listing each day's breakfast and dinner with time and calories, and each person's calories for the day against their target.">
+  <figcaption><strong>The week, with calories against each person's target.</strong> Claude writes the plan in conversation and this page shows it. Sample data: the people, recipes and numbers are invented.</figcaption>
+</figure>
+
+<h2>How the importer decides what to trust</h2>
+<p>A model reading a photographed page will sometimes read it wrongly, and its own confidence score is poorly calibrated. So the importer never takes that score at face value. Each field group (name, servings, times, ingredients, method, nutrition, storage, classification) starts from the model's score and is then capped by checks that do not depend on the model:</p>
+<ul class="plain">
+  <li>An ingredient with a unit but no quantity caps ingredients at 60%.</li>
+  <li>Macros that add up to more calories than the stated total cap nutrition at 30%.</li>
+  <li>Implausible servings or a total time over 24 hours cap that group at 30%. No recipe name or no ingredients scores zero.</li>
+  <li>An empty meal-type list cannot be planned with, so it caps classification.</li>
+</ul>
+<p>A failed check always beats a confident model. The overall score weights the average of all groups with the weakest of the four that must be right (name, servings, ingredients, method), so one bad critical field cannot hide behind good ones. The model is also told to return nothing and lower its confidence rather than guess, except for fields marked as inferred, such as meal type and difficulty.</p>
+<figure class="shot">
+  <img src="/images/recipe-review.webp" width="1400" height="1482" loading="lazy" decoding="async" alt="Two phone screens of the Home Recipe review form: an ingredient with no quantity flagged in red under an ingredients group scored 60 percent, and a nutrition group scored 30 percent with the warning that macros add up to more calories than the total.">
+  <figcaption><strong>The review step (sample page, invented recipe).</strong> The unreadable stock quantity is flagged, and the nutrition group is capped at 30% because the sample's macros exceed its calories. I made the sample to show the checks working. A flagged group stays highlighted until someone marks it "Looks right", and the save button shows how many are still unreviewed.</figcaption>
+</figure>
+<p>Every import is logged: the model's original answer, what was confirmed, which fields were changed and the token cost. One query then shows which fields need the most correcting, which is how the checks and the prompt can be improved with evidence.</p>
+
+<h2>Trade-offs I chose</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Decisions and reasons">
+<table>
+  <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
+  <tbody>
+    <tr><td>Plan in chat, not in a planner screen</td><td>A request like "easy dinners, no repeats, rated 4 or more" is more flexible in conversation than in a form. The web app only shows the result, so there is much less to build and to get wrong.</td></tr>
+    <tr><td>Planning logic lives in database functions</td><td>The MCP server and the web app read the same SQL function, so they cannot disagree about a week. Saving a plan is all-or-nothing.</td></tr>
+    <tr><td>Never save an import without review</td><td>A wrong quantity becomes a wrong shopping list. The review step is the product, not a safety net bolted on.</td></tr>
+    <tr><td>Transcribe, never convert units or invent values</td><td>The shopping list merges by ingredient name and unit, so consistent names and printed units matter more than clever conversions.</td></tr>
+    <tr><td>An existing recipe name must be resolved</td><td>The person chooses to overwrite it (the rating is kept) or to rename. Nothing is silently duplicated or replaced.</td></tr>
+    <tr><td>Single user behind a password; the database accepts only the server's key</td><td>It holds a household's data and calorie targets. Row-level security is on with no public policies, the password check fails closed if it is not configured, and photos sit in a private bucket.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>What is still unproven</h2>
+<ul class="plain">
+  <li><strong>How accurate the importer is.</strong> I have no accuracy figures. The correction log exists to produce them, and I have not yet reported what it shows.</li>
+  <li><strong>That the confidence bands are well placed.</strong> The 85% and 60% cut-offs are fixed constants. I have not yet checked them against logged corrections.</li>
+  <li><strong>Duplicated logic.</strong> The shopping-list rules exist in both the MCP server and the web app, so a change must be made in both. A test pins each copy, but they are two copies.</li>
+  <li><strong>Reach.</strong> It runs locally through Claude desktop. A hosted version for use on a phone needs a remote MCP server with authentication, which is not built.</li>
+  <li><strong>Placeholder data.</strong> The starter recipes are flagged so they can be deleted once real ones are loaded.</li>
+</ul>
+
+<h2>How AI was used</h2>
+<p>Twice. Claude Code wrote the code, tests and documentation, and I decided what to build and what the review step must protect against. Inside the product, Claude is the interface (the planner, through MCP) and the reader of cookbook pages (through the API, with a fixed instruction set that favours blank over invented). In both roles I treat it as capable and fallible, which is why the importer's output goes through deterministic checks and a human before it is stored.</p>
+
+<h2>Next</h2>
+<p>Capture the source book and page, ingredient groups and related-recipe links. Report what the correction log shows, then tune the checks from it. A hosted version for a phone.</p>
+
+<details class="appendix">
+  <summary>Technical appendix: quality evidence</summary>
+  <ul class="plain">
+    <li>Supabase (Postgres, with six migrations as the source of truth), a TypeScript MCP server over stdio, and a Next.js web app deployed to Vercel.</li>
+    <li>Seven test files cover the confidence scoring and its sanity checks, extraction normalising, the correction diff, week handling and the shopping-list merge in both the server and the web app. The server and web code both type-check cleanly.</li>
+    <li>A manual checklist of 44 scripted prompts covers reading, shopping lists, writes and edge cases, such as a search for "100%" returning no results and no error.</li>
+    <li>Uploads are checked by their bytes, not the type the browser claims, and photos are resized in the browser to stay under the host's request limit.</li>
+  </ul>
+</details>
+</article>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 James Whittle-Hall. Independent projects, built in my own time.</p>
+    <p>AI-assisted development is stated on every project page.</p>
+  </div>
+</footer>
+</body>
+</html>

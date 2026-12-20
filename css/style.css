@@ -227,6 +227,8 @@ main > article > h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); }
   .card:nth-child(1), .card:nth-child(4) { grid-column: span 4; }
   .card:nth-child(2), .card:nth-child(3) { grid-column: span 2; }
   .card:nth-child(2) .thumb, .card:nth-child(3) .thumb { aspect-ratio: 4 / 3; }
+  .cards--3 > .card:nth-child(1), .cards--3 > .card:nth-child(2) { grid-column: span 3; }
+  .cards--3 > .card .thumb { aspect-ratio: 4 / 3; }
 }
 .card:hover { box-shadow: var(--shadow-hover); }
 .card .thumb { border-color: var(--line); }
@@ -237,9 +239,9 @@ ol.stages > li::before { background: linear-gradient(135deg, var(--accent), #9b7
 
 /* A lone last card (when the count leaves the bento pattern with one over) becomes a wide feature card. */
 @media (min-width: 800px) {
-  .card:last-child:nth-child(4n + 1) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 2rem; align-content: center; align-items: start; }
-  .card:last-child:nth-child(4n + 1) > a:first-child { grid-column: 1; grid-row: 1 / span 4; }
-  .card:last-child:nth-child(4n + 1) .thumb { margin: 0; }
-  .card:last-child:nth-child(4n + 1) > :not(a:first-child) { grid-column: 2; }
-  .card:last-child:nth-child(4n + 1) h3 { align-self: end; font-size: 1.5rem; }
+  .card:last-child:nth-child(4n + 1), .cards--3 > .card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 2rem; align-content: center; align-items: start; }
+  .card:last-child:nth-child(4n + 1) > a:first-child, .cards--3 > .card:last-child > a:first-child { grid-column: 1; grid-row: 1 / span 4; }
+  .card:last-child:nth-child(4n + 1) .thumb, .cards--3 > .card:last-child .thumb { margin: 0; }
+  .card:last-child:nth-child(4n + 1) > :not(a:first-child), .cards--3 > .card:last-child > :not(a:first-child) { grid-column: 2; }
+  .card:last-child:nth-child(4n + 1) h3, .cards--3 > .card:last-child h3 { align-self: end; font-size: 1.5rem; }
 }

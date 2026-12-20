@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darts Tracker: case study | James Whittle-Hall</title>
+<meta name="description" content="Case study: a mobile darts scoring app that logs every dart and only claims progress the data can support. Built with no accounts, no dependencies and no build step.">
+<meta property="og:title" content="Darts Tracker: case study | James Whittle-Hall">
+<meta property="og:description" content="Case study: a mobile darts scoring app that logs every dart and only claims progress the data can support. Built with no accounts, no dependencies and no build step.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="/">James Whittle-Hall</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/work/" aria-current="page">Product Lab</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<a class="back" href="/work/">← Product Lab</a>
+<article>
+<p class="eyebrow">Case study · Independent project</p>
+<h1>Darts Tracker</h1>
+<p class="lede">A phone app for scoring darts that logs every dart, so it can show where points are lost, and that only claims an improvement the numbers can support.</p>
+
+<div class="brief-grid">
+  <div><h2>Problem</h2><p>Most darts scorers record visit totals. That says how you scored, not why: whether you lose points on the scoring darts, on setting up a finish or on the double.</p></div>
+  <div><h2>Decision</h2><p>Log every dart, keep the data on the player's own phone, and build every statistic so it says how much data stands behind it. Refuse to report a trend the sample cannot support.</p></div>
+  <div><h2>What it shows</h2><p>Analytics product design with honest uncertainty, local-first data, and keeping stored data compatible as the product changes.</p></div>
+</div>
+
+<dl class="facts">
+  <dt>Role</dt><dd>Product owner and QA. Built by directing an AI coding agent (Claude Code).</dd>
+  <dt>Users</dt><dd>Players practising and playing 301 and 501, solo or against a named opponent, plus doubles practice, Around the Clock, Bob's 27 and Cricket.</dd>
+  <dt>Links</dt><dd><a href="https://darts-tracker-three.vercel.app/" rel="noopener">Live app</a>. The code is in a private repository.</dd>
+</dl>
+
+<h2>What it does</h2>
+<ul class="plain">
+  <li>Score a leg dart by dart, with undo. Opponents can be entered by visit total.</li>
+  <li>Show three-dart average, first-nine average, double conversion, 100+ visits, darts per leg and bust rate, one starting score at a time.</li>
+  <li>A coach that ranks what to work on, with a drill for each item that launches already set up.</li>
+  <li>A journey view of milestones, personal bests, streaks and a practice calendar.</li>
+</ul>
+<figure class="shot narrow">
+  <img src="/images/darts-improving.webp" width="860" height="1864" loading="lazy" decoding="async" alt="The Progress screen of Darts Tracker, using sample data, headed 'Have I been improving?' and listing six numbers, each compared with the previous 30 days and marked Better.">
+  <figcaption><strong>"Have I been improving?" (sample data).</strong> The last 30 days against the 30 before, six numbers, each marked better, steady, worse or too early to say. The data in this screenshot is generated sample data, not a real player's.</figcaption>
+</figure>
+<figure class="shot narrow">
+  <img src="/images/darts-skills.webp" width="860" height="1864" loading="lazy" decoding="async" alt="The Skills tab of Darts Tracker, using sample data, with Game overview, Coach, a short 'What the data says' list and a Journey summary.">
+  <figcaption><strong>Skills (sample data).</strong> A game overview, a coach, and plain-language findings that state their sample size, such as the number of darts behind a hit rate.</figcaption>
+</figure>
+
+<h2>Trade-offs I chose</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Decisions and reasons">
+<table>
+  <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
+  <tbody>
+    <tr><td>No accounts, no server, data stays in the browser</td><td>Nothing to sign up for or lose to a breach, and no build step or dependencies to maintain. The cost is no automatic sync, so there is a one-tap backup through the phone's share sheet.</td></tr>
+    <tr><td>Findings appear only beyond chance</td><td>A pattern across a few darts is noise. Findings need roughly two standard errors, and below a sample threshold the screen says "early days".</td></tr>
+    <tr><td>A change is claimed only when both periods have enough data</td><td>Otherwise the row says "too early" and the sample is faded. The headline counts how many measures are better against worse, and ignores small moves.</td></tr>
+    <tr><td>301 and 501 never mixed, solo games by default</td><td>Averages from different starting scores and from games against an opponent are not comparable.</td></tr>
+    <tr><td>Three checkout numbers, each labelled with its counts</td><td>"Checkout %" can mean per dart at a double, per visit that started on 170 or less, or per visit that started on a double. Merging them would flatter or punish the player, so I never show a bare "checkout %".</td></tr>
+    <tr><td>Aim is assumed unless the player records it</td><td>Until a finish is on, the app assumes you aim at treble 20. That is stated next to the number, and an optional setting records the real aim for exact accuracy.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Keeping data safe as the product changes</h2>
+<p>Sessions live on the player's phone, and the exported backup is the only other copy. So stored data must stay backward compatible: fields are added, never renamed or removed, and each change is covered by a test that loads older data. When tester feedback showed that suggested checkout routes were awkward (21 was shown as 19 then double 1, and is now 5 then double 8) I fixed the routing rule and pinned it with tests, including a check that only forced routes end on an odd double.</p>
+
+<h2>How the work is run</h2>
+<p>New features, stored-data changes and analytics rules need a written plan with a spec and test cases before any code. The test cases are written from the spec only, never from the code. CI runs the tests on every pull request, and fails a pull request that changes app files without bumping the service-worker version, because that bump is what tells installed phones to show "New version ready". A change never goes straight to the main branch.</p>
+
+<h2>What is still unproven</h2>
+<ul class="plain">
+  <li><strong>That the coach improves anyone's darts.</strong> It ranks what to work on from the data, and I have no evidence yet that following it helps.</li>
+  <li><strong>The scoring ranges.</strong> The five-skill game overview scores each skill against fixed reference ranges that are rough guides, not standards.</li>
+  <li><strong>The aim assumption</strong> is a simplification that is wrong whenever a player aims elsewhere without recording it.</li>
+  <li><strong>The screens.</strong> The 154 automated tests cover the scoring and statistics logic. There are no browser or real-device tests of the interface yet.</li>
+</ul>
+
+<h2>How AI was used</h2>
+<p>Claude Code wrote the code, tests and documentation. I decided what to build, what each number should mean and when the app should refuse to give one, and what counted as safe to ship. It needed clear rules and tests to stay honest about statistics, so the rules live in a conventions file the agent reads, and a review agent checks each branch against them before a pull request.</p>
+
+<h2>Next</h2>
+<p>Browser and device tests for the interface, and checking the reference ranges against real players' numbers.</p>
+
+<details class="appendix">
+  <summary>Technical appendix: quality evidence</summary>
+  <ul class="plain">
+    <li>Vanilla JavaScript modules: about 2,600 lines, no dependencies, no build step. Installable as a phone app, and it works offline.</li>
+    <li>154 tests pass, using Node's built-in runner. The game engines replay an event log to rebuild state, so undo is just dropping the last event and every statistic can be checked against a hand-worked example.</li>
+    <li>Tests cover backup round-trips, older backup formats, and the sample-size rules for every statistic.</li>
+  </ul>
+</details>
+</article>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 James Whittle-Hall. Independent projects, built in my own time.</p>
+    <p>AI-assisted development is stated on every project page.</p>
+  </div>
+</footer>
+</body>
+</html>

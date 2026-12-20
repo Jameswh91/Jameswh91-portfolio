@@ -4,6 +4,8 @@ import AxeBuilder from "@axe-core/playwright";
 const CASE_STUDIES = [
   { path: "/work/euro-2024-data-stories/", h1: /Euro 2024 Data Stories/, section: "Product Lab" },
   { path: "/work/year-4-maths/", h1: /Year 4 Maths/, section: "Product Lab" },
+  { path: "/work/footy-finder/", h1: /Footy Finder/, section: "Product Lab" },
+  { path: "/work/darts-tracker/", h1: /Darts Tracker/, section: "Product Lab" },
 ];
 const PAGES = [
   { path: "/", h1: /complex data and operational problems/, section: null },
@@ -114,9 +116,9 @@ test("case studies open with a question or problem and an approach or decision, 
     const appendix = page.locator("details.appendix");
     await expect(appendix).toHaveCount(1);
     await expect(appendix).not.toHaveAttribute("open", "");
-    await expect(appendix.getByText("What the tests found")).toBeHidden();
+    await expect(appendix.locator("li").first()).toBeHidden();
     await appendix.locator("summary").click();
-    await expect(appendix.getByText("What the tests found")).toBeVisible();
+    await expect(appendix.locator("li").first()).toBeVisible();
   }
 });
 

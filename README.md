@@ -5,7 +5,7 @@ Plain static HTML and CSS. No build step, no framework, no tracking.
 - `index.html`: home (proposition, how I work, selected work, about, contact)
 - `work/<project>/index.html`: one case study per project
 - `css/style.css`: the only stylesheet (light and dark, system fonts)
-- `images/`: real screenshots of the two projects (WebP). The Year 4 Maths progress screen uses sample data, and no screenshot shows a child's real name or progress.
+- `images/`: screenshots of the projects (WebP). Year 4 Maths and Darts Tracker progress screens use sample data, Footy Finder screenshots come from a local copy on test data, and no screenshot shows a real person's data.
 
 ## Run it
 ```bash

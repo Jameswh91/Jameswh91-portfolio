@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footy Finder: case study | James Whittle-Hall</title>
+<meta name="description" content="Case study: a marketplace that connects grassroots football players and clubs, built with safety, moderation and honest limits designed in from the start. Built, not yet launched.">
+<meta property="og:title" content="Footy Finder: case study | James Whittle-Hall">
+<meta property="og:description" content="Case study: a marketplace that connects grassroots football players and clubs, built with safety, moderation and honest limits designed in from the start. Built, not yet launched.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="/">James Whittle-Hall</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/work/" aria-current="page">Product Lab</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<a class="back" href="/work/">← Product Lab</a>
+<article>
+<p class="eyebrow">Case study · Independent project</p>
+<h1>Footy Finder</h1>
+<p class="lede">A web service that connects grassroots football players and clubs across the UK, built with safety and moderation designed in before launch. It is built and tested, and not yet launched.</p>
+
+<div class="brief-grid">
+  <div><h2>Problem</h2><p>Grassroots clubs and players mostly find each other in Facebook "Players wanted" groups, which one team-management blog describes as cluttered and scattershot, with no expiry and no filtering. In a competitor scan, the direct alternatives I found were all apps, and none was clearly web first with public adverts a search engine can index.</p></div>
+  <div><h2>Decision</h2><p>Build a small, safe marketplace: adverts that expire, filters that match how people look for a team, and messaging that can only start from an advert. Treat trust and safety as part of the first version, not a later add-on.</p></div>
+  <div><h2>What it shows</h2><p>Product scoping against competitors, safety and moderation as product work, a documented idea-to-release process, and quality evidence at the database level.</p></div>
+</div>
+
+<dl class="facts">
+  <dt>Role</dt><dd>Product owner and QA. Built by directing an AI coding agent (Claude Code). I decide what to build, and I confirm every merge, deploy and change to the live database.</dd>
+  <dt>Users</dt><dd>Adult players looking for a club, and clubs looking for players. A player posts one advert; a club can have up to five live.</dd>
+  <dt>Status</dt><dd>Built and tested, <strong>not launched</strong>: no real usage yet. Launch still needs email sending configured and a legal review of the terms and privacy policy.</dd>
+  <dt>Links</dt><dd>Code is in a private repository, so there is no code link. I have not linked a live site while the launch work is open.</dd>
+</dl>
+
+<h2>What it does</h2>
+<ul class="plain">
+  <li>Sign up as a player or a club, post an advert, browse and filter by position, level and county, and save an advert.</li>
+  <li>Message the person who posted an advert, and block or report them.</li>
+  <li>Save a search and get an email alert when a new advert matches (email sending is not switched on yet).</li>
+  <li>A club directory, with a "Verified by Footy Finder" badge that I set by hand after checking a league or County FA listing.</li>
+  <li>An admin area for triaging reports, removing adverts and suspending accounts, with a log of who did what and why.</li>
+</ul>
+<figure class="shot">
+  <img src="/images/footy-home.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Footy Finder home page with the heading 'Find your next football club or your next player' and a search form for position and county.">
+  <figcaption><strong>Home.</strong> The first screen is the search, because most visitors arrive looking for a team or a player.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="/images/footy-adverts.webp" width="1400" height="900" loading="lazy" decoding="async" alt="The adverts page of Footy Finder with search, position, level and county filters and a single player advert for a goalkeeper in Bristol.">
+  <figcaption><strong>Browse and filter.</strong> Open to logged-out visitors. This screenshot is from a local copy running on the project's test data, so the single advert is a test advert and not a real person.</figcaption>
+</figure>
+
+<h2>Trade-offs I chose</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Decisions and reasons">
+<table>
+  <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
+  <tbody>
+    <tr><td>18 and over only, not 16</td><td>Grassroots football has many 16 and 17 year olds, so this was a real choice. Under-18s need a date of birth and safeguards I have not built. The risk assessment records that a determined under-18 can still tick the box, and that no age verification exists.</td></tr>
+    <tr><td>A message can only start from an advert</td><td>No group chat, no public comments and no directory of players. It removes whole categories of abuse for the cost of some convenience.</td></tr>
+    <tr><td>Adverts last 60 days, then close unless renewed</td><td>Stale adverts are the Facebook-group problem. A daily job closes expired ones.</td></tr>
+    <tr><td>One advert per player, up to five live per club</td><td>Quality and spam control. A club may be recruiting for several positions at once; a player is looking for one team.</td></tr>
+    <tr><td>Moderation is manual, by one person, with a reason recorded for every action</td><td>Right for the size of the service, and the main capacity risk: there is no cover when that person is away. Priority reports have a 24-hour aim, other reports three days.</td></tr>
+    <tr><td>A public "How we moderate" page</td><td>People should know what is not allowed, how to report it and what happens next before they sign up.</td></tr>
+    <tr><td>Store only the first half of a postcode (planned distance search)</td><td>"Within 10 miles" matters more to players than a county, but a full postcode is personal data the feature does not need. The plan keeps only the district, and it is planned, not built.</td></tr>
+  </tbody>
+</table>
+</div>
+<figure class="shot">
+  <img src="/images/footy-moderation.webp" width="1400" height="900" loading="lazy" decoding="async" alt="The 'How we moderate' page, listing what is not allowed, how to report a message, advert or profile, and how to block someone.">
+  <figcaption><strong>Safety is a page, not a footnote.</strong> What is not allowed, how to report it, and how to stop someone contacting you straight away.</figcaption>
+</figure>
+
+<h2>How the work is run</h2>
+<p>Each idea is scored on reach, impact and confidence, then sized against work already merged. A new feature gets a written plan with acceptance criteria and test cases before any code, and the plan is merged as its own pull request so that accepting it is a deliberate step. Distance search is the plan currently in that process. Nothing is merged, deployed, applied to the live database or sent without me confirming that exact action, and the AI agent is instructed never to merge.</p>
+
+<h2>What is still unproven</h2>
+<ul class="plain">
+  <li><strong>Demand and density.</strong> A marketplace with no members loses to Facebook whatever its features. Nobody uses this yet, and the database is almost empty. Choosing one launch region before going UK-wide is an open decision.</li>
+  <li><strong>Moderation capacity.</strong> One reviewer, no email alert for new reports until email is set up, and no image scanning of avatars and badges.</li>
+  <li><strong>Legal readiness.</strong> The terms and privacy policy have not been reviewed by a qualified person, and a lawyer has not confirmed how the Online Safety Act applies to a service this size.</li>
+  <li><strong>Search quality.</strong> Keyword search only looks at advert descriptions. Full-text search is next on the roadmap.</li>
+  <li><strong>The competitor scan</strong> used web search results only. It has no ratings, review counts or confirmed pricing, and I treat "they do not have X" as "no sign of X in what I could read".</li>
+</ul>
+
+<h2>How AI was used</h2>
+<p>Claude Code wrote the code, tests and documentation, working to a conventions file and a set of reviewer and test-writing agents that I set up. I decided what to build and in what order, what "done" meant, and what was safe to ship. A separate read-only review agent checks each change against those conventions before I push, and a plan-challenger agent checks plans. I treat the agent as a fast developer who needs clear acceptance criteria and a test suite, and who must never be the one to approve its own work.</p>
+
+<h2>Next</h2>
+<p>Finish go-live: email sending, a legal review and the ICO registration. Then distance search, full-text search and a short-notice advert type. Last, choose a launch region.</p>
+
+<details class="appendix">
+  <summary>Technical appendix: quality evidence</summary>
+  <ul class="plain">
+    <li>Next.js, TypeScript in strict mode, Supabase (Postgres, auth, email functions), hosted on Vercel.</li>
+    <li>473 unit and route-handler tests pass, and 40 browser tests run at desktop and phone sizes, including accessibility checks with axe.</li>
+    <li>Over 100 database tests build a real Postgres from the project's SQL files and check who can read and write what, since row-level security rules are the real security boundary in this design.</li>
+    <li>CI runs lint (zero warnings), type-check, tests with a coverage floor, build, a dependency audit and the database tests on every pull request. A weekly job is built to compare the live database against the SQL files and open an issue if they drift; it needs a read-only credential adding before it can run.</li>
+  </ul>
+  <h3>What the tests found</h3>
+  <ul class="plain">
+    <li>A signed-in user could set the admin flag on their own profile.</li>
+    <li>The rate limits and block checks on messaging could be bypassed by writing to the tables directly.</li>
+    <li>A user could post an advert as the wrong role, and could change their own profile role to get round the fix for it.</li>
+    <li>A table that had row-level security switched on by hand in the live project, but not in the committed SQL, would have been lost on a rebuild.</li>
+  </ul>
+  <p>All were fixed, with tests, and applied to the live database. I read the policies back afterwards rather than trusting the migration. These are the reason I would not call a project like this tested by its browser tests alone.</p>
+</details>
+</article>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 James Whittle-Hall. Independent projects, built in my own time.</p>
+    <p>AI-assisted development is stated on every project page.</p>
+  </div>
+</footer>
+</body>
+</html>

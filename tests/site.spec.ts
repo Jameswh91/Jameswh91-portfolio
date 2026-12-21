@@ -228,6 +228,22 @@ test("the home page puts professional highlights above the featured work", async
   expect(beyond!.y).toBeLessThan(featured!.y);
 });
 
+test("the home page offers three routes in, directly under the hero buttons", async ({ page }) => {
+  await page.goto("/");
+  const start = page.getByRole("list", { name: "Start here" });
+  await expect(start.getByRole("listitem")).toHaveCount(3);
+  await expect(start.getByRole("link")).toHaveCount(3);
+  const hrefs = await start.getByRole("link").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+  expect(hrefs).toEqual(["/about/#exp-h", "/work/euro-2024-data-stories/", "/how-i-build/"]);
+  const actions = await page.locator(".actions").boundingBox();
+  const strip = await page.locator("#start-h").boundingBox();
+  const strengths = await page.getByRole("list", { name: "Strengths" }).boundingBox();
+  expect(actions!.y).toBeLessThan(strip!.y);
+  expect(strip!.y).toBeLessThan(strengths!.y);
+  await expect(page.locator("#featured-h ~ .cards .card")).toHaveCount(3);
+  await expect(page.locator("#featured-h ~ .cards").getByRole("link", { name: "Euro 2024 Data Stories" }).first()).toBeVisible();
+});
+
 test("the market table stacks into cards on a phone so no column is hidden", async ({ page, isMobile }) => {
   await page.goto("/work/");
   const wrap = page.locator(".table-wrap").first();

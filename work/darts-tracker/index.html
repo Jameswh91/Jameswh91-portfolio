@@ -86,14 +86,25 @@
 <p>Sessions live on the player's phone, and the exported backup is the only other copy. So stored data must stay backward compatible: fields are added, never renamed or removed, and each change is covered by a test that loads older data. When tester feedback showed that suggested checkout routes were awkward (21 was shown as 19 then double 1, and is now 5 then double 8) I fixed the routing rule and pinned it with tests, including a check that only forced routes end on an odd double.</p>
 
 <h2>How the work is run</h2>
-<p>New features, stored-data changes and analytics rules need a written plan with a spec and test cases before any code. The test cases are written from the spec only, never from the code. CI runs the tests on every pull request, and fails a pull request that changes app files without bumping the service-worker version, because that bump is what tells installed phones to show "New version ready". A change never goes straight to the main branch.</p>
+<p>New features, stored-data changes and analytics rules need a written plan with a spec and test cases before any code. The test cases are written from the spec only, never from the code. CI runs the unit tests and the browser tests (in Chromium and WebKit) on every pull request, and fails a pull request that changes app files without bumping the service-worker version, because that bump is what tells installed phones to show "New version ready". A change never goes straight to the main branch.</p>
+
+<h2>How I test it</h2>
+<p>Two layers. Node's built-in runner covers the scoring and statistics logic. Playwright browser tests cover the interface: 31 tests, each run in Chromium and WebKit at two phone sizes (390 and 360px wide), so 124 runs in total. Like the feature work, the browser suite started from a written plan with a spec and numbered test cases.</p>
+<ul class="plain">
+  <li><strong>An error guard on every test.</strong> Any console error, uncaught error, failed request or "Something went wrong" message fails the test. The last one matters because the app catches a failed screen and shows a friendly message, so a broken screen would otherwise pass.</li>
+  <li><strong>Every screen with data.</strong> A generated eight-week practice profile means each screen draws real content, not just its empty state. Separate tests cover no data and almost no data, which is where the "early days" rules apply.</li>
+  <li><strong>No sideways scroll.</strong> Every tab and drill-down is checked at 360px.</li>
+  <li><strong>The flows that lose data if they break.</strong> Playing a leg with undo and a bust, backup export and import (including an old backup format and a bad file), the share-sheet path with its download fallback, and an app update arriving mid-game without losing it.</li>
+  <li><strong>Strict by design.</strong> Failed tests are never retried, because a retry would hide a flaky test. The list of allowed console messages is empty, and adding one needs a written reason. A CI check confirms each job runs only its own browser, so WebKit cannot be skipped by mistake.</li>
+</ul>
+<p>The limits: WebKit here is Playwright's desktop build, not iOS Safari, and the share sheet is a stub. Neither proves how the app behaves installed on a phone.</p>
 
 <h2>What is still unproven</h2>
 <ul class="plain">
   <li><strong>That the coach improves anyone's darts.</strong> It ranks what to work on from the data, and I have no evidence yet that following it helps.</li>
   <li><strong>The scoring ranges.</strong> The five-skill game overview scores each skill against fixed reference ranges that are rough guides, not standards.</li>
   <li><strong>The aim assumption</strong> is a simplification that is wrong whenever a player aims elsewhere without recording it.</li>
-  <li><strong>The screens.</strong> The 154 automated tests cover the scoring and statistics logic. There are no browser or real-device tests of the interface yet.</li>
+  <li><strong>The app on a real phone.</strong> The 162 unit tests and 31 browser tests pass, but none runs on an actual iPhone or Android phone, so install, the real share sheet, safe areas and the on-screen keyboard are untested. A 15-point checklist for both exists. I have not run it yet.</li>
 </ul>
 
 <h2>How AI was used</h2>
@@ -102,7 +113,7 @@
 <h2>Where it goes</h2>
 <p>The aim is to be the practice companion for players who want to know why they lose points, not just that they did. It is the closest of the five to launch: the app is live and the data stays on the phone.</p>
 <div class="horizons">
-  <div><h3>Now: close the evidence gaps</h3><ul class="plain"><li>Browser and real-device tests for the interface.</li><li>Check the reference ranges against real players' numbers.</li></ul></div>
+  <div><h3>Now: close the evidence gaps</h3><ul class="plain"><li>Run the real-device checklist on an iPhone and an Android phone.</li><li>Check the reference ranges against real players' numbers.</li></ul></div>
   <div><h3>Next: protect and share</h3><ul class="plain"><li>Automatic or hosted backup. Today there is a one-tap manual backup through the share sheet, but a lost phone still means lost history unless the player remembered to export.</li><li>A shareable progress summary.</li></ul></div>
   <div><h3>Later: clubs and leagues</h3><ul class="plain"><li>A coach or club view.</li><li>League and match-night features.</li></ul></div>
 </div>
@@ -114,7 +125,8 @@
   <summary>Technical appendix: quality evidence</summary>
   <ul class="plain">
     <li>Vanilla JavaScript modules: about 2,600 lines, no dependencies, no build step. Installable as a phone app, and it works offline.</li>
-    <li>154 tests pass, using Node's built-in runner. The game engines replay an event log to rebuild state, so undo is just dropping the last event and every statistic can be checked against a hand-worked example.</li>
+    <li>162 unit tests pass, using Node's built-in runner. The game engines replay an event log to rebuild state, so undo is just dropping the last event and every statistic can be checked against a hand-worked example.</li>
+    <li>31 browser tests run in Chromium and WebKit at two phone sizes, and CI runs them on every pull request.</li>
     <li>Tests cover backup round-trips, older backup formats, and the sample-size rules for every statistic.</li>
   </ul>
 </details>

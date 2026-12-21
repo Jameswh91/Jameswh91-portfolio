@@ -234,7 +234,7 @@ test("the home page offers three routes in, directly under the hero buttons", as
   await expect(start.getByRole("listitem")).toHaveCount(3);
   await expect(start.getByRole("link")).toHaveCount(3);
   const hrefs = await start.getByRole("link").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
-  expect(hrefs).toEqual(["/about/#exp-h", "/work/year-4-maths/", "/how-i-build/"]);
+  expect(hrefs).toEqual(["/about/#exp-h", "/work/euro-2024-data-stories/", "/how-i-build/"]);
   const actions = await page.locator(".actions").boundingBox();
   const strip = await page.locator("#start-h").boundingBox();
   const strengths = await page.getByRole("list", { name: "Strengths" }).boundingBox();

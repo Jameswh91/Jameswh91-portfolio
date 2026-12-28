@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property Explorer: case study | James Whittle-Hall</title>
+<meta name="description" content="Case study: a house sales and price estimate tool for Bournemouth, Christchurch and Poole, judged against a pass mark agreed before the final test, with its weak spots stated.">
+<meta property="og:title" content="Property Explorer: case study | James Whittle-Hall">
+<meta property="og:description" content="Case study: a house sales and price estimate tool for Bournemouth, Christchurch and Poole, judged against a pass mark agreed before the final test, with its weak spots stated.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://james-whittle-hall.vercel.app/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="James Whittle-Hall, Senior Product Manager: I turn complex data and operational problems into products people can use.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="/">James Whittle-Hall</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/work/" aria-current="page">Product Lab</a></li>
+        <li><a href="/how-i-build/">How I build</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<a class="back" href="/work/">← Product Lab</a>
+<article>
+<p class="eyebrow">Case study · Independent project</p>
+<h1>Property Explorer</h1>
+<p class="lede">Helping a buyer in Bournemouth, Christchurch and Poole decide what to pay, using what homes actually sold for. It is built and tested, and not yet shared publicly.</p>
+
+<div class="brief-grid">
+  <div><h2>Problem</h2><p>Listings show asking prices. A buyer wants to know where to look, what they might get and what is fair to pay.</p></div>
+  <div><h2>Decision</h2><p>Answer each question in one sentence with the figures behind it, agree the pass mark before testing, and say "too few sales" rather than guess.</p></div>
+  <div><h2>What it shows</h2><p>Product calls made on evidence: an estimate measured on later sales, a model chosen on cost and accuracy, and weak spots stated on the screen.</p></div>
+</div>
+
+<dl class="facts">
+  <dt>Role</dt><dd>Product owner and QA. I set direction, made the decisions and checked quality. Claude, Anthropic's AI, wrote the code.</dd>
+  <dt>Users</dt><dd>Someone researching a home or comparing neighbourhoods in the three towns.</dd>
+  <dt>Status</dt><dd>Built and tested, <strong>not tested with buyers</strong>.</dd>
+  <dt>Links</dt><dd>Code is in a private repository, so there is no code link. The app is not public yet.</dd>
+</dl>
+
+<h2>What it does</h2>
+<ul class="plain">
+  <li>Search sold homes by place, budget and home type, with a map of typical prices by area.</li>
+  <li>Give a price range from similar sales, and show where an asking price sits against it.</li>
+  <li>Say whether prices are rising or falling, with sales volumes and recorded crime.</li>
+  <li>Turn a plain-English question, such as "semis under £400k near Southbourne", into search filters the user can see and correct.</li>
+</ul>
+<figure class="shot narrow">
+  <img src="/images/property-map.webp" width="780" height="1520" loading="lazy" decoding="async" alt="Phone screen of Property Explorer showing a map of typical sold prices by area across Bournemouth, Christchurch and Poole.">
+  <figcaption><strong>Where to look.</strong> Typical sold prices by area, before choosing a place. Contains HM Land Registry data © Crown copyright and database right 2026, Open Government Licence v3.0. Map © OpenMapTiles © OpenStreetMap contributors.</figcaption>
+</figure>
+<figure class="shot narrow">
+  <img src="/images/property-trends.webp" width="780" height="1520" loading="lazy" decoding="async" alt="Phone screen answering whether prices in Southbourne are rising: detached house prices have fallen since 2022, with the sales counts behind it.">
+  <figcaption><strong>A sentence first.</strong> The answer leads, and the sales counts that support it sit underneath.</figcaption>
+</figure>
+
+<h2>Trade-offs I chose</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Decisions and reasons">
+<table>
+  <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
+  <tbody>
+    <tr><td>Check the data before designing</td><td>A first pass showed an estimate from sales alone would be weak for flats and detached homes, and that a "BH" postcode is not the same as the three towns.</td></tr>
+    <tr><td>Redesign around search</td><td>The first version was a map and an area report. Replacing it with search and plain answers delayed the AI features and dropped work already built.</td></tr>
+    <tr><td>Raise the minimum from 10 sales a year to 30 before calling a trend</td><td>At 10, the change in real areas could be uncertain by 25 points or more either way. Fewer areas get an answer, and the answers mean more.</td></tr>
+    <tr><td>Comparable sales before a trained model</td><td>Easy to explain and to check. A trained model replaces it only if it is clearly better.</td></tr>
+    <tr><td>The AI chooses filters and nothing else</td><td>It never writes a price or advice. If it is unavailable, ordinary search still works.</td></tr>
+    <tr><td>Switch energy certificate data off</td><td>It made the estimate better, but permission to use the addresses is not confirmed.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>How well it works</h2>
+<p>The pass mark was agreed before the final test. Settings were chosen on 2023 and 2024 sales, then run once on 9,074 sales from January 2025 to August 2026.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Price estimate results">
+<table>
+  <thead><tr><th scope="col">Price estimate</th><th scope="col">Typical error</th><th scope="col">Price in range</th></tr></thead>
+  <tbody>
+    <tr><td>Without floor area, as it runs now</td><td>12.9%</td><td>79%</td></tr>
+    <tr><td>With floor area</td><td>10.2%</td><td>81%</td></tr>
+    <tr><td>Simpler method</td><td>14.3%</td><td>Not measured</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Typical error means half of estimates were closer than this.</p>
+<p>For plain-English search, 50 questions and their expected answers were written before the model's instructions. The pass mark was 90% fully correct, no wrong place and nothing run for a request that should be refused. I compared two Claude models and both passed. I chose the smaller one: 47 correct against 49, at about one fortieth of the cost per search.</p>
+
+<h2>What is still unproven</h2>
+<ul class="plain">
+  <li><strong>Buyers.</strong> Nobody outside the project has tested it, and the test questions were written for the project.</li>
+  <li><strong>Expensive homes.</strong> At £600,000 and over, the price fell in the range only 60% of the time without a floor area. The price check warns about this.</li>
+  <li><strong>What the data cannot see.</strong> Bedrooms, condition, garden, parking, views and lease length.</li>
+  <li><strong>One area.</strong> Designed to extend to England and Wales, but only tried on three towns.</li>
+  <li><strong>Licensing.</strong> Certificate addresses need written permission. Using sale addresses for more than giving house price information would need Royal Mail's permission.</li>
+</ul>
+
+<h2>How AI was used</h2>
+<p>Claude wrote the code. Each idea is captured, then given a written plan with test cases before it is built, and Claude does not merge its own work. Inside the product, a Claude model turns questions into filters. It scored 50 of 50 after I adjusted the instructions and one expected answer, which shows those misses are fixed and is not an independent measure of accuracy.</p>
+
+<h2>Where it goes</h2>
+<p>The aim is to be the page a local buyer checks before making an offer. Evidence from buyers comes before more features.</p>
+<div class="horizons">
+  <div><h3>Now: get it in front of people</h3><ul class="plain"><li>Share it with a few buyers and collect the questions they actually ask.</li><li>Cap the monthly AI spend before opening it up.</li><li>Confirm what certificate data may be used.</li></ul></div>
+  <div><h3>Next: better answers</h3><ul class="plain"><li>A trained model, judged against the weak spots above.</li><li>A "cheaper twin": similar homes that sold in lower-priced areas.</li><li>Similar neighbourhoods, showing what matches and what differs.</li></ul></div>
+  <div><h3>Later: agents and more areas</h3><ul class="plain"><li>Price reports for local estate agents, if the data terms allow.</li><li>A second area, once the first is used.</li></ul></div>
+</div>
+<h3>Commercial path</h3>
+<dl class="facts facts--wide"><dt>Who pays</dt><dd>Local estate agents. Buyers use it free.</dd><dt>Model</dt><dd>Agents pay for branded price reports that show the similar sales behind a range.</dd><dt>Price</dt><dd>Not set. I would set it after talking to agents.</dd><dt>Riskiest assumption</dt><dd>That agents will pay for a report built from public data, and that the data terms allow it to be sold.</dd><dt>Usefulness test</dt><dd>Show a sample report to a few local agents and ask whether they would hand it to a client.</dd><dt>Payment test</dt><dd>Once permission is confirmed, offer those agents reports at a small price and see who accepts.</dd><dt>Success measure</dt><dd>The share of agents who order a second report.</dd></dl>
+<p class="note">These are hypotheses, not findings. No price has been tested with anyone.</p>
+
+<details class="appendix">
+  <summary>Technical appendix: quality evidence</summary>
+  <ul class="plain">
+    <li>Next.js and TypeScript, a Python data pipeline, PostgreSQL with PostGIS, hosted on Vercel.</li>
+    <li>156 unit tests and 54 browser test runs at desktop and phone sizes pass, with 6 unit tests skipped in that run. 17 pipeline tests pass, with 7 skipped.</li>
+    <li>Floor area matched to 91.8% of sales since 2015. That measures coverage, not accuracy, so I also checked 30 matches by hand. All looked right, which is a spot check rather than proof.</li>
+  </ul>
+</details>
+</article>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 James Whittle-Hall. Independent projects, built in my own time.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -2,6 +2,7 @@ import { test, expect, Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const CASE_STUDIES = [
+  { path: "/work/property-explorer/", h1: /Property Explorer/, section: "Product Lab" },
   { path: "/work/euro-2024-data-stories/", h1: /Euro 2024 Data Stories/, section: "Product Lab" },
   { path: "/work/year-4-maths/", h1: /Year 4 Maths/, section: "Product Lab" },
   { path: "/work/footy-finder/", h1: /Footy Finder/, section: "Product Lab" },
@@ -195,7 +196,7 @@ test("each case study sets out a roadmap and a commercial path, labelled as hypo
 test("the Product Lab compares every project's route to market in one table", async ({ page }) => {
   await page.goto("/work/");
   await expect(page.getByRole("heading", { level: 2, name: "Taking them to market" })).toBeVisible();
-  await expect(page.locator("table tbody tr")).toHaveCount(5);
+  await expect(page.locator("table tbody tr")).toHaveCount(6);
 });
 
 test("About sets out work experience as a timeline of roles", async ({ page }) => {
@@ -249,7 +250,7 @@ test("the market table stacks into cards on a phone so no column is hidden", asy
   const wrap = page.locator(".table-wrap").first();
   const hidden = await wrap.evaluate((el) => el.scrollWidth - el.clientWidth);
   if (isMobile) expect(hidden, "table scrolls sideways on a phone").toBeLessThanOrEqual(1);
-  await expect(page.locator("table.stack td[data-label]")).toHaveCount(20);
+  await expect(page.locator("table.stack td[data-label]")).toHaveCount(24);
 });
 
 test("How I build sets out the lifecycle, the controls, the evidence and what is unproven", async ({ page }) => {
